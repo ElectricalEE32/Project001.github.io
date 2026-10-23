@@ -69,6 +69,7 @@
         /* สไตล์ใหม่: สำหรับหน้า Tracking และ Modal */
         /* ========================================= */
         .tracking-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #ccc; }
+        .tracking-card.is-new { box-shadow: 0 0 0 2px #e74c3c, 0 2px 8px rgba(231,76,60,0.25); }
         .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
         .status-pending { background: #ffeaa7; color: #d35400; }
         .status-done { background: #55efc4; color: #00b894; }
@@ -77,25 +78,99 @@
         .btn-done:disabled { background: #95a5a6; cursor: not-allowed; }
         .secret-login { position: absolute; top: 0; right: 0; cursor: pointer; opacity: 0.2; transition: 0.3s; font-size: 1.2rem; }
         .secret-login:hover { opacity: 1; }
+        .new-tag { background: #e74c3c; color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+        .reply-item { margin-top: 8px; padding: 8px 12px; border-radius: 6px; background: #f7f7f7; border-left: 4px solid #bbb; }
+        .reply-item.admin { background: #f0f8ff; border-left-color: #3498db; }
+        .reply-head { font-size: 0.8rem; font-weight: bold; color: #666; margin-bottom: 2px; }
+        .reply-item.admin .reply-head { color: #2980b9; }
+        .reply-body { font-size: 0.9rem; color: #333; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+        .btn-user-reply { margin-top: 10px; background: #eef3f8; color: #0f4c81; border: 1px solid #c9d8e6; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-family: inherit; }
+        .btn-user-reply:hover { background: #dfeaf4; }
+        .admin-id { font-size: 0.75rem; color: #999; font-weight: 400; margin-left: 6px; }
 
         /* คอนเทนเนอร์ปุ่มลอยมุมซ้ายล่าง (แบบคู่) */
         .floating-actions { position: fixed; bottom: 20px; left: 20px; display: flex; gap: 10px; z-index: 9998; }
-        .action-btn { background: #2ecc71; color: white; padding: 10px 18px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; border: none; transition: 0.3s; }
+        .action-btn { position: relative; background: #2ecc71; color: white; padding: 10px 18px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; border: none; transition: 0.3s; }
         .action-btn:hover { transform: scale(1.05); background: #27ae60; }
         .action-btn.btn-track { background: #e67e22; }
         .action-btn.btn-track:hover { background: #d35400; }
+
+        /* ========================================= */
+        /* 🔔 แจ้งเตือนเมื่อมีความเคลื่อนไหวในหน้าติดตามสถานะ */
+        /* ========================================= */
+        .notif-badge { position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 11px; background: #e74c3c; color: white; border: 2px solid white; font-size: 0.75rem; font-weight: 700; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        @keyframes shake {
+            0%, 40%, 100% { transform: translateX(0) rotate(0); }
+            5%, 15%, 25%, 35% { transform: translateX(-4px) rotate(-3deg); }
+            10%, 20%, 30% { transform: translateX(4px) rotate(3deg); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(231,76,60,0.35), 0 4px 10px rgba(0,0,0,0.2); }
+        }
+        .action-btn.has-notify { animation: shake 2.5s ease-in-out infinite, glow 2.5s ease-in-out infinite; }
 
         /* หน้าต่าง Modal (พื้นหลังมืด) */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center; }
         .modal-content { background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 400px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
         .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #999; }
+
+        /* ========================================= */
+        /* 🔐 หน้าเข้าสู่ระบบ / สมัครสมาชิก */
+        /* ========================================= */
+        #loginOverlay { position: fixed; inset: 0; background: var(--bg-color); z-index: 20000; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 1rem; box-sizing: border-box; }
+        .auth-box { box-sizing: border-box; }
+        .auth-tabs { display: flex; margin: 1rem 0; border-bottom: 2px solid #eee; }
+        .auth-tabs button { flex: 1; background: none; border: none; padding: 0.7rem; font-family: inherit; font-size: 1rem; font-weight: 600; color: #999; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+        .auth-tabs button.active { color: var(--primary); border-bottom-color: var(--secondary); }
+        .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+        .auth-form input { padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 1rem; }
+        .auth-form .auth-submit { background: var(--primary); color: white; border: none; padding: 0.8rem; border-radius: 4px; cursor: pointer; font-weight: 600; font-family: inherit; font-size: 1rem; transition: 0.2s; }
+        .auth-form .auth-submit:hover { background: #0b3960; }
+        .auth-form .auth-submit:disabled { background: #95a5a6; cursor: not-allowed; }
+        .auth-hint { font-size: 0.85rem; color: #666; background: #f4f7f6; padding: 0.6rem 0.8rem; border-radius: 6px; line-height: 1.5; }
+        #authMsg { font-size: 0.9rem; text-align: center; min-height: 1.2em; margin-top: 1rem; }
+        #logoutBtn { display: none; background: var(--secondary); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: inherit; font-weight: 500; }
+        #logoutBtn:hover { background: #d68910; }
+        #userLabel { display: none; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px; font-weight: 500; }
     </style>
 </head>
 <body>
 
+    <!-- ===== หน้าเข้าสู่ระบบ / สมัครสมาชิก (แสดงจนกว่าจะล็อกอินสำเร็จ) ===== -->
+    <div id="loginOverlay">
+        <div class="modal-content auth-box">
+            <h3 style="margin: 0; color: #0f4c81; border-bottom: 2px solid #f39c12; padding-bottom: 0.5rem;">⚡ คลังข้อสอบ EE32</h3>
+
+            <div class="auth-tabs">
+                <button type="button" id="tabLogin" class="active">เข้าสู่ระบบ</button>
+                <button type="button" id="tabRegister">สมัครสมาชิก</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <input type="text" id="loginId" placeholder="รหัสนักศึกษา" required autocomplete="username">
+                <input type="password" id="loginPass" placeholder="รหัสผ่าน (EE + รุ่น เช่น EE32)" required autocomplete="current-password">
+                <button type="submit" id="loginBtn" class="auth-submit">เข้าสู่ระบบ</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <input type="text" id="regId" placeholder="รหัสนักศึกษา" required autocomplete="off">
+                <input type="number" id="regCohort" placeholder="รุ่น (ตัวเลข เช่น 32)" min="1" max="999" required autocomplete="off">
+                <div class="auth-hint">🔑 รหัสผ่านของคุณคือ <b>EE</b> ตามด้วยเลขรุ่น<br>เช่น รุ่น 32 → รหัสผ่านคือ <b>EE32</b></div>
+                <button type="submit" id="regBtn" class="auth-submit">สมัครสมาชิก</button>
+            </form>
+
+            <div id="authMsg"></div>
+        </div>
+    </div>
+
     <header>
         <h1>⚡ คลังข้อสอบ EE BY #EE32</h1>
-        <div style="font-size: 0.9rem;">Electrical Engineering Exam Bank</div>
+        <div style="font-size: 0.9rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+            <span id="userLabel"></span>
+            Electrical Engineering Exam Bank
+            <button id="logoutBtn" onclick="logout()">ออกจากระบบ</button>
+        </div>
     </header>
 
     <div class="container">
@@ -261,7 +336,7 @@
         </main>
     </div> <div class="floating-actions">
         <button class="action-btn" onclick="toggleModal(true)">💬 ฝากข้อเสนอแนะ</button>
-        <button class="action-btn btn-track" onclick="showTracking()">📍 ติดตามสถานะ</button>
+        <button class="action-btn btn-track" id="trackBtn" onclick="showTracking()">📍 ติดตามสถานะ<span class="notif-badge" id="trackBadge">0</span></button>
     </div>
 
     <div id="feedbackModal" class="modal-overlay">
@@ -269,7 +344,7 @@
             <span class="close-modal" onclick="toggleModal(false)">&times;</span>
             <h3 style="margin-top: 0; color: #0f4c81; border-bottom: 2px solid #f39c12; padding-bottom: 0.5rem;">📝 เขียนข้อเสนอแนะ</h3>
             <form id="commentForm" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
-                <input type="text" id="guestName" placeholder="ชื่อของคุณ" required style="padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
+                <input type="text" id="guestName" placeholder="ชื่อของคุณ (ชื่อเล่นก็ได้)" required style="padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
                 <textarea id="guestSuggestion" placeholder="พิมพ์ข้อความที่นี่..." required style="padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; min-height: 120px;"></textarea>
                 <button type="submit" id="submitBtn" style="background: #2ecc71; color: white; border: none; padding: 0.8rem; border-radius: 4px; cursor: pointer; font-weight: 600;">
                     ส่งข้อมูล 🚀
@@ -394,6 +469,8 @@
             document.getElementById('trackingSection').style.display = 'block';
 
             document.querySelectorAll('.submenu li, #menu-all').forEach(li => li.classList.remove('active'));
+            // 🔔 เปิดหน้าติดตามสถานะ = อ่านแล้ว (ต้องเรียกก่อน loadRequests เพื่อให้ติดป้าย "ใหม่" ถูกรายการ)
+            if(typeof window.markNotifSeen === "function") window.markNotifSeen();
             if(typeof window.loadRequests === "function") window.loadRequests();
         }
 
@@ -407,8 +484,9 @@
         }
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orderBy, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orderBy, limit, doc, updateDoc, deleteDoc, onSnapshot, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAIbj7N8F6MacRpOpFwEYw-MhYIMsRQtgw",
@@ -422,9 +500,210 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const storage = getStorage(app);
+        const auth = getAuth(app);
 
         let isAdmin = false;
+        let currentStudentId = '';
 
+        // ป้องกัน XSS: แปลงอักขระพิเศษก่อนใส่ลง innerHTML
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        // คิวรีหลักของข้อเสนอแนะ (ล่าสุด 200 รายการ)
+        const commentsQuery = query(collection(db, "comments"), orderBy("timestamp", "desc"), limit(200));
+
+        // ============================================
+        // 🔐 ระบบสมัครสมาชิก / เข้าสู่ระบบ (Firebase Authentication)
+        // Username = รหัสนักศึกษา, Password = "EE" + เลขรุ่น (เช่น EE32)
+        // Firebase ต้องการอีเมล + รหัสผ่านอย่างน้อย 6 ตัว จึงแปลงให้อัตโนมัติ:
+        //   อีเมลภายใน  = รหัสนักศึกษา@ee32.app
+        //   รหัสผ่านจริง = รหัสที่พิมพ์ (ตัวพิมพ์ใหญ่) + "#ee32"
+        // ============================================
+        const toEmail = (id) => `${id.trim().toLowerCase()}@ee32.app`;
+        const toPass  = (p)  => `${p.trim().toUpperCase()}#ee32`;
+        const idFromUser = (u) => (u.email || '').replace('@ee32.app', '').toUpperCase();
+        const validId = (id) => /^[A-Za-z0-9]{5,15}$/.test(id.trim());
+
+        const $ = (id) => document.getElementById(id);
+        const authMsg = (text, ok) => { const m = $('authMsg'); m.style.color = ok ? '#27ae60' : '#e74c3c'; m.textContent = text; };
+
+        function showAuthTab(which) {
+            const isLogin = which === 'login';
+            $('loginForm').style.display = isLogin ? 'flex' : 'none';
+            $('registerForm').style.display = isLogin ? 'none' : 'flex';
+            $('tabLogin').classList.toggle('active', isLogin);
+            $('tabRegister').classList.toggle('active', !isLogin);
+            authMsg('', true);
+        }
+        $('tabLogin').addEventListener('click', () => showAuthTab('login'));
+        $('tabRegister').addEventListener('click', () => showAuthTab('register'));
+
+        function authErrorText(err) {
+            switch (err.code) {
+                case 'auth/invalid-credential':
+                case 'auth/wrong-password':
+                case 'auth/user-not-found':
+                case 'auth/invalid-login-credentials':
+                    return '❌ รหัสนักศึกษาหรือรหัสผ่านไม่ถูกต้อง (หากยังไม่เคยสมัคร ให้ไปที่แท็บ "สมัครสมาชิก")';
+                case 'auth/email-already-in-use':
+                    return '⚠️ รหัสนักศึกษานี้สมัครไปแล้ว กรุณาไปที่แท็บ "เข้าสู่ระบบ"';
+                case 'auth/too-many-requests':
+                    return '⏳ ลองผิดหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
+                case 'auth/network-request-failed':
+                    return '📶 เชื่อมต่ออินเทอร์เน็ตไม่ได้ กรุณาลองใหม่';
+                case 'auth/operation-not-allowed':
+                case 'auth/configuration-not-found':
+                    return '🛠️ ระบบยังไม่ได้เปิดใช้การล็อกอินแบบ Email/Password ใน Firebase (แจ้งแอดมิน)';
+                default:
+                    return '❌ เกิดข้อผิดพลาด (' + err.code + ')';
+            }
+        }
+
+        $('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = $('loginId').value;
+            if (!validId(id)) { authMsg('❌ รหัสนักศึกษาต้องเป็นตัวอักษร/ตัวเลข 5-15 ตัว', false); return; }
+            const btn = $('loginBtn');
+            btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ...';
+            authMsg('', true);
+            try {
+                await signInWithEmailAndPassword(auth, toEmail(id), toPass($('loginPass').value));
+                $('loginForm').reset();
+            } catch (err) { authMsg(authErrorText(err), false); console.error(err); }
+            finally { btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ'; }
+        });
+
+        $('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = $('regId').value;
+            const cohort = $('regCohort').value.trim();
+            if (!validId(id)) { authMsg('❌ รหัสนักศึกษาต้องเป็นตัวอักษร/ตัวเลข 5-15 ตัว', false); return; }
+            if (!/^[0-9]{1,3}$/.test(cohort)) { authMsg('❌ กรุณากรอกเลขรุ่นเป็นตัวเลข เช่น 32', false); return; }
+            const btn = $('regBtn');
+            btn.disabled = true; btn.textContent = 'กำลังสมัคร...';
+            authMsg('', true);
+            try {
+                // รหัสผ่านคือ EE + รุ่น (สมัครเสร็จจะล็อกอินให้อัตโนมัติ)
+                await createUserWithEmailAndPassword(auth, toEmail(id), toPass('EE' + cohort));
+                $('registerForm').reset();
+            } catch (err) { authMsg(authErrorText(err), false); console.error(err); }
+            finally { btn.disabled = false; btn.textContent = 'สมัครสมาชิก'; }
+        });
+
+        window.logout = function() { signOut(auth); };
+
+        // ============================================
+        // 🔔 ระบบแจ้งเตือนแบบเรียลไทม์ (ผูกกับบัญชีที่ล็อกอิน)
+        // ทุกความเคลื่อนไหวในหน้าติดตามสถานะ (ข้อเสนอแนะใหม่ / แอดมินตอบ /
+        // ผู้ใช้ตอบ / เปลี่ยนสถานะ) จะทำให้ปุ่มสั่น + ขึ้นป้ายแดง
+        // ยกเว้นสิ่งที่ "เครื่องนี้" ทำเอง สถานะ "อ่านแล้ว" แยกตามบัญชี
+        // ============================================
+        const NAME_KEY = 'ee32_name';      // ชื่อที่ใช้ตอบกลับ
+        let seenKey = null;                // key ใน localStorage ของบัญชีนี้
+        let unsubscribe = null;
+        const sigOf = (d) => `${d.status || ''}|${d.adminReply || ''}|${Array.isArray(d.replies) ? d.replies.length : 0}`;
+        const readSeen = () => { try { const v = seenKey && localStorage.getItem(seenKey); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+        const writeSeen = (o) => { try { if (seenKey) localStorage.setItem(seenKey, JSON.stringify(o)); } catch (e) {} };
+        const baseTitle = document.title;
+        let latest = {};            // { id: ลายเซ็นปัจจุบัน }
+        let unseen = new Set();     // id ที่มีความเคลื่อนไหวใหม่และยังไม่ได้เปิดดู
+        let highlight = new Set();  // id ที่จะติดป้าย "ใหม่" ตอนแสดงรายการ
+
+        function renderBadge() {
+            const n = unseen.size;
+            const badge = $('trackBadge');
+            const btn = $('trackBtn');
+            if (badge && btn) {
+                if (n > 0) {
+                    badge.textContent = n;
+                    badge.style.display = 'flex';
+                    btn.classList.add('has-notify');
+                } else {
+                    badge.style.display = 'none';
+                    btn.classList.remove('has-notify');
+                }
+            }
+            document.title = n > 0 ? `(${n}) ${baseTitle}` : baseTitle;
+        }
+
+        window.markNotifSeen = function() {
+            highlight = new Set(unseen);
+            writeSeen({ ...latest });
+            unseen = new Set();
+            renderBadge();
+        };
+
+        const isTrackingOpen = () => $('trackingSection').style.display === 'block';
+
+        function startListening(uid) {
+            stopListening();
+            seenKey = `ee32_seenSig_${uid}`;
+            unsubscribe = onSnapshot(commentsQuery, (snap) => {
+                const newLatest = {};
+                const own = new Set();
+                snap.forEach((d) => {
+                    newLatest[d.id] = sigOf(d.data());
+                    if (d.metadata.hasPendingWrites) own.add(d.id);   // เขียนจากเครื่องนี้เอง
+                });
+                latest = newLatest;
+
+                let seen = readSeen();
+                let changed = false;
+                if (seen === null) { seen = { ...latest }; changed = true; }   // บัญชี/เครื่องใหม่: ตั้งจุดเริ่มต้น ไม่แจ้งของเก่า
+
+                own.forEach((id) => { if (seen[id] !== latest[id]) { seen[id] = latest[id]; changed = true; } });
+                Object.keys(seen).forEach((id) => { if (!(id in latest)) { delete seen[id]; changed = true; } });  // ถูกลบแล้ว
+
+                const open = isTrackingOpen();
+                const nu = new Set();
+                Object.keys(latest).forEach((id) => {
+                    if (seen[id] !== latest[id]) {
+                        if (open) { highlight.add(id); seen[id] = latest[id]; changed = true; }  // กำลังดูอยู่ = อ่านแล้ว
+                        else { nu.add(id); }
+                    }
+                });
+
+                if (changed) writeSeen(seen);
+                unseen = nu;
+                renderBadge();
+                if (open) { try { renderList(snap); } catch (e) { console.log(e); } }   // อัปเดตรายการสดๆ
+            }, (err) => console.log('ฟังความเคลื่อนไหวไม่สำเร็จ:', err));
+        }
+
+        function stopListening() {
+            if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+            seenKey = null;
+            latest = {}; unseen = new Set(); highlight = new Set();
+            renderBadge();
+        }
+
+        // ============================================
+        // เปลี่ยนหน้าตามสถานะล็อกอิน (จำการล็อกอินไว้แม้รีเฟรชหน้า)
+        // ============================================
+        onAuthStateChanged(auth, (user) => {
+            const loggedIn = !!user;
+            $('loginOverlay').style.display = loggedIn ? 'none' : 'flex';
+            $('logoutBtn').style.display = loggedIn ? 'inline-block' : 'none';
+            const label = $('userLabel');
+            if (loggedIn) {
+                currentStudentId = idFromUser(user);
+                label.textContent = '👤 ' + currentStudentId;
+                label.style.display = 'inline-block';
+                startListening(user.uid);
+            } else {
+                currentStudentId = '';
+                label.style.display = 'none';
+                isAdmin = false;
+                stopListening();
+                const list = $('requestList');
+                if (list) list.innerHTML = '';
+                try { filterExams('all'); } catch (e) {}
+                showAuthTab('login');
+            }
+        });
+
+        // ============================================
+        // ฟังก์ชันแอดมิน / ตอบกลับ
+        // ============================================
         window.adminLogin = function() {
             if(isAdmin) { alert("คุณอยู่ในโหมดแอดมินอยู่แล้วครับ 😎"); return; }
             let pass = prompt("🔒 กรุณาใส่รหัสลับเพื่อเข้าสู่โหมด Admin:");
@@ -469,109 +748,156 @@
             }
         }
 
-        // 🆕 ฟังก์ชันใหม่: ให้แอดมินพิมพ์ข้อความตอบกลับ
+        // แอดมินตอบกลับ (เพิ่มเข้าบทสนทนา และเปลี่ยนสถานะเป็น 'อัปเดตแล้ว')
         window.replyRequest = async function(docId) {
             let replyText = prompt("✍️ พิมพ์ข้อความตอบกลับถึงผู้ใช้:");
             if(replyText !== null && replyText.trim() !== "") {
                 try {
-                    // อัปเดตข้อความตอบกลับ และเปลี่ยนสถานะเป็น 'อัปเดตแล้ว' อัตโนมัติ
                     await updateDoc(doc(db, "comments", docId), { 
-                        adminReply: replyText,
+                        replies: arrayUnion({ name: "แอดมิน", text: replyText.trim(), isAdmin: true, studentId: currentStudentId, ts: Date.now() }),
                         status: "อัปเดตแล้ว" 
                     });
                     alert("✅ ส่งข้อความตอบกลับเรียบร้อย!");
                     window.loadRequests(); // รีเฟรชหน้าจอ
                 } catch (error) {
                     alert("❌ เกิดข้อผิดพลาดในการตอบกลับ!");
+                    console.error(error);
                 }
             }
         }
 
+        // ผู้ใช้ทั่วไปตอบกลับในข้อเสนอแนะ
+        window.userReply = async function(docId) {
+            let name = '';
+            try { name = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+            if (!name) {
+                name = prompt("👤 ชื่อของคุณ (ชื่อเล่นก็ได้):");
+                if (!name || !name.trim()) return;
+                name = name.trim();
+                try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
+            }
+            const text = prompt("✍️ พิมพ์ข้อความตอบกลับ:");
+            if (text === null || text.trim() === "") return;
+            try {
+                await updateDoc(doc(db, "comments", docId), {
+                    replies: arrayUnion({ name: name, text: text.trim(), isAdmin: false, studentId: currentStudentId, ts: Date.now() })
+                });
+                window.loadRequests();
+            } catch (error) {
+                alert("❌ ส่งข้อความตอบกลับไม่สำเร็จ");
+                console.error(error);
+            }
+        }
+
+        // ============================================
+        // แสดงรายการข้อเสนอแนะ
+        // ============================================
+        function renderList(querySnapshot) {
+            const listDiv = $('requestList');
+            if(!listDiv) return;
+            if(querySnapshot.empty) { listDiv.innerHTML = '<p style="text-align: center;">ยังไม่มีข้อเสนอแนะในระบบ</p>'; return; }
+
+            let html = '';
+            querySnapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const status = data.status || "รอดำเนินการ";
+                const isDone = status === "อัปเดตแล้ว";
+                const isNew = highlight.has(docSnap.id);
+
+                let fileHtml = '';
+                if(data.fileUrl) {
+                    fileHtml = `<div style="margin-top: 10px;">
+                                    <a href="${esc(data.fileUrl)}" target="_blank" rel="noopener" style="display: inline-block; background: #e8f4fd; color: #2980b9; padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 0.85rem; border: 1px solid #bce0fd;">
+                                    📎 ดูไฟล์แนบ: ${esc(data.fileName)}</a>
+                                </div>`;
+                }
+
+                // ข้อความตอบกลับแบบเก่า (ฟิลด์ adminReply) ยังแสดงได้ตามเดิม
+                let replyHtml = '';
+                if(data.adminReply) {
+                    replyHtml = `
+                        <div class="reply-item admin">
+                            <div class="reply-head">👨‍💻 แอดมิน (ตอบกลับ)</div>
+                            <div class="reply-body">${esc(data.adminReply)}</div>
+                        </div>`;
+                }
+
+                // บทสนทนาตอบกลับ (แอดมิน + ผู้ใช้) — แอดมินจะเห็นรหัสนักศึกษาของผู้ตอบ ผู้ใช้ทั่วไปไม่เห็น
+                const replies = Array.isArray(data.replies) ? data.replies : [];
+                const repliesHtml = replies.map((r) => `
+                    <div class="reply-item ${r.isAdmin ? 'admin' : ''}">
+                        <div class="reply-head">${r.isAdmin ? '👨‍💻' : '💬'} ${esc(r.name)}${r.isAdmin ? ' (แอดมิน)' : ''}${isAdmin && r.studentId ? `<span class="admin-id">(รหัส: ${esc(r.studentId)})</span>` : ''}</div>
+                        <div class="reply-body">${esc(r.text)}</div>
+                    </div>`).join('');
+
+                const userReplyBtn = !isAdmin
+                    ? `<div><button class="btn-user-reply" onclick="userReply('${docSnap.id}')">💬 ตอบกลับ</button></div>`
+                    : '';
+
+                let actionHtml = '';
+                if (isDone) {
+                    if (isAdmin) {
+                        // แอดมิน: ป้ายอัปเดตแล้ว จะสามารถคลิกเพื่อยกเลิกได้
+                        actionHtml = `<span class="status-badge status-done" style="cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" title="คลิกเพื่อยกเลิกสถานะ" onclick="resetStatus('${docSnap.id}')">✅ อัปเดตแล้ว (คลิกยกเลิก)</span>`;
+                        actionHtml += `
+                        <div style="margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap;">
+                            <button style="background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="replyRequest('${docSnap.id}')">ตอบกลับ ✍️</button>
+                            <button style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="deleteRequest('${docSnap.id}', '${esc(data.storagePath || '')}')">ลบ 🗑️</button>
+                        </div>`;
+                    } else {
+                        // คนทั่วไป: เห็นเป็นป้ายปกติ กดไม่ได้
+                        actionHtml = `<span class="status-badge status-done">✅ อัปเดตแล้ว</span>`;
+                    }
+                } else {
+                    if (isAdmin) { 
+                        actionHtml = `
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                            <button class="btn-done" style="padding: 5px 10px; font-size: 0.8rem;" onclick="markAsDone('${docSnap.id}', this)">อัปเดต</button>
+                            <button style="background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="replyRequest('${docSnap.id}')">ตอบกลับ ✍️</button>
+                            <button style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="deleteRequest('${docSnap.id}', '${esc(data.storagePath || '')}')">ลบ 🗑️</button>
+                        </div>`; 
+                    } 
+                    else { actionHtml = `<span class="status-badge status-pending">⏳ รอดำเนินการ</span>`; }
+                }
+
+                const adminIdHtml = (isAdmin && data.studentId) ? `<span class="admin-id">(รหัส: ${esc(data.studentId)})</span>` : '';
+
+                html += `
+                    <div class="tracking-card ${isNew ? 'is-new' : ''}" style="border-left-color: ${isDone ? '#00b894' : '#f39c12'}; align-items: flex-start;">
+                        <div style="flex: 1; padding-right: 15px; width: 100%;">
+                            <h4 style="margin: 0 0 5px 0; color: #0f4c81;">จากคุณ: ${esc(data.name)}${adminIdHtml}${isNew ? '<span class="new-tag">🔔 ใหม่</span>' : ''}</h4>
+                            <p style="margin: 0; color: #555; font-size: 0.95rem;">"${esc(data.suggestion)}"</p>
+                            ${fileHtml}
+                            ${replyHtml}
+                            ${repliesHtml}
+                            ${userReplyBtn}
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                            ${actionHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            listDiv.innerHTML = html;
+        }
+
         window.loadRequests = async function() {
-            const listDiv = document.getElementById('requestList');
+            const listDiv = $('requestList');
             if(!listDiv) return;
             try {
-                const q = query(collection(db, "comments"), orderBy("timestamp", "desc"));
-                const querySnapshot = await getDocs(q);
-                listDiv.innerHTML = ''; 
-                if(querySnapshot.empty) { listDiv.innerHTML = '<p style="text-align: center;">ยังไม่มีข้อเสนอแนะในระบบ</p>'; return; }
-
-                querySnapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    const status = data.status || "รอดำเนินการ";
-                    const isDone = status === "อัปเดตแล้ว";
-                    
-                    let fileHtml = '';
-                    if(data.fileUrl) {
-                        fileHtml = `<div style="margin-top: 10px;">
-                                        <a href="${data.fileUrl}" target="_blank" style="display: inline-block; background: #e8f4fd; color: #2980b9; padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 0.85rem; border: 1px solid #bce0fd;">
-                                        📎 ดูไฟล์แนบ: ${data.fileName}</a>
-                                    </div>`;
-                    }
-
-                    // 🆕 ส่วนจัดแสดงข้อความตอบกลับจากแอดมิน (ถ้ามี)
-                    let replyHtml = '';
-                    if(data.adminReply) {
-                        replyHtml = `
-                            <div style="margin-top: 12px; background: #f0f8ff; padding: 10px 15px; border-radius: 6px; border-left: 4px solid #3498db;">
-                                <div style="font-size: 0.85rem; color: #2980b9; font-weight: bold; margin-bottom: 4px;">👨‍💻 แอดมินตอบกลับ:</div>
-                                <div style="font-size: 0.9rem; color: #333; line-height: 1.4;">${data.adminReply}</div>
-                            </div>
-                        `;
-                    }
-                    
-                    let actionHtml = '';
-                    if (isDone) {
-                        if (isAdmin) {
-                            // แอดมิน: ป้ายอัปเดตแล้ว จะสามารถคลิกเพื่อยกเลิกได้
-                            actionHtml = `<span class="status-badge status-done" style="cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" title="คลิกเพื่อยกเลิกสถานะ" onclick="resetStatus('${docSnap.id}')">✅ อัปเดตแล้ว (คลิกยกเลิก)</span>`;
-                            actionHtml += `
-                            <div style="margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap;">
-                                <button style="background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="replyRequest('${docSnap.id}')">ตอบกลับ ✍️</button>
-                                <button style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="deleteRequest('${docSnap.id}', '${data.storagePath || ''}')">ลบ 🗑️</button>
-                            </div>`;
-                        } else {
-                            // คนทั่วไป: เห็นเป็นป้ายปกติ กดไม่ได้
-                            actionHtml = `<span class="status-badge status-done">✅ อัปเดตแล้ว</span>`;
-                        }
-                    } else {
-                        // ส่วนของรอดำเนินการ (ใช้โค้ดเดิมของคุณ)
-                        if (isAdmin) { 
-                            actionHtml = `
-                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                                <button class="btn-done" style="padding: 5px 10px; font-size: 0.8rem;" onclick="markAsDone('${docSnap.id}', this)">อัปเดต</button>
-                                <button style="background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="replyRequest('${docSnap.id}')">ตอบกลับ ✍️</button>
-                                <button style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;" onclick="deleteRequest('${docSnap.id}', '${data.storagePath || ''}')">ลบ 🗑️</button>
-                            </div>`; 
-                        } 
-                        else { actionHtml = `<span class="status-badge status-pending">⏳ รอดำเนินการ</span>`; }
-                    }
-
-                    listDiv.innerHTML += `
-                        <div class="tracking-card" style="border-left-color: ${isDone ? '#00b894' : '#f39c12'}; align-items: flex-start;">
-                            <div style="flex: 1; padding-right: 15px; width: 100%;">
-                                <h4 style="margin: 0 0 5px 0; color: #0f4c81;">จากคุณ: ${data.name}</h4>
-                                <p style="margin: 0; color: #555; font-size: 0.95rem;">"${data.suggestion}"</p>
-                                ${fileHtml}
-                                ${replyHtml}
-                            </div>
-                            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
-                                ${actionHtml}
-                            </div>
-                        </div>
-                    `;
-                });
+                const querySnapshot = await getDocs(commentsQuery);
+                renderList(querySnapshot);
             } catch (error) { listDiv.innerHTML = '<p style="text-align: center; color: red;">โหลดข้อมูลไม่สำเร็จ</p>'; }
         }
 
-        const commentForm = document.getElementById('commentForm');
+        const commentForm = $('commentForm');
         if(commentForm) {
             commentForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const submitBtn = document.getElementById('submitBtn');
-                const status = document.getElementById('statusMsg');
+                const submitBtn = $('submitBtn');
+                const status = $('statusMsg');
                 
-                const fileInput = document.getElementById('guestFile');
+                const fileInput = $('guestFile');
                 let file = null;
                 if(fileInput && fileInput.files.length > 0) {
                     file = fileInput.files[0];
@@ -594,19 +920,24 @@
                         fileName = file.name;
                     }
 
+                    const guestName = $('guestName').value;
                     await addDoc(collection(db, "comments"), {
-                        name: document.getElementById('guestName').value,
-                        suggestion: document.getElementById('guestSuggestion').value,
+                        name: guestName,
+                        suggestion: $('guestSuggestion').value,
                         status: "รอดำเนินการ",
                         fileUrl: fileUrl,
                         fileName: fileName,
                         storagePath: storagePath,
+                        replies: [],
+                        studentId: currentStudentId,
+                        uid: auth.currentUser ? auth.currentUser.uid : '',
                         timestamp: serverTimestamp()
                     });
+                    try { localStorage.setItem(NAME_KEY, guestName.trim()); } catch (e) {}
                     
                     status.style.color = '#27ae60'; status.textContent = '✅ ขอบคุณสำหรับข้อเสนอแนะครับ!';
                     commentForm.reset();
-                    if(document.getElementById('trackingSection').style.display === 'block') window.loadRequests();
+                    if($('trackingSection').style.display === 'block') window.loadRequests();
                     
                     setTimeout(() => { toggleModal(false); status.style.display = 'none'; }, 2000);
                 } catch (error) {
