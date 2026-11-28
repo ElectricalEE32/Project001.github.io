@@ -731,13 +731,113 @@
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 20px;
-    padding: 30px 26px;
-    max-width: 460px;
+    padding: 28px 24px;
+    max-width: 580px;
     width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     animation: popIn 0.22s ease;
   }
+  /* Wrong Chapters Breakdown (Modes 3 & 4) */
+  .wrong-chapters-box {
+    display: none;
+    margin: 18px auto 22px;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    max-width: 680px;
+  }
+  .wrong-chapters-box.show { display: block; }
+  .wrong-chapters-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wrong-chapters-sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .wrong-chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wrong-chapter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .wrong-chapter-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+    min-width: 180px;
+  }
+  .wrong-chapter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .wrong-count-badge {
+    background: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid var(--red-card-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .review-ch-btn {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .review-ch-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  body.dark .review-ch-btn:hover {
+    color: #042f2e;
+  }
+  .perfect-chapters-msg {
+    background: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid var(--green-card-border);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
   @keyframes popIn {
     from { opacity: 0; transform: scale(0.92); }
     to { opacity: 1; transform: scale(1); }
@@ -889,13 +989,14 @@
 
     <!-- Final Score Summary Card -->
     <div id="resultCard" class="result-card">
-      <div style="font-size:1.1rem; font-weight:700; color:var(--muted);">🎉 ทำแบบทดสอบครบทุกข้อแล้ว!</div>
+      <div id="resultHeading" style="font-size:1.1rem; font-weight:700; color:var(--muted);">🎉 ทำแบบทดสอบครบทุกข้อแล้ว!</div>
       <div class="result-score-big" id="finalScoreText">0 / 0</div>
       <div class="result-percent" id="finalPercentText">0%</div>
       <div class="result-breakdown">
         <div class="rb-item rb-correct" id="finalCorrectCount">✓ ตอบถูก 0 ข้อ</div>
         <div class="rb-item rb-wrong" id="finalWrongCount">✗ ตอบผิด 0 ข้อ</div>
       </div>
+      <div id="resultWrongChapters" class="wrong-chapters-box"></div>
       <div class="result-actions">
         <button class="btn btn-primary" onclick="restartQuiz()">🔄 ทำแบบทดสอบอีกครั้ง</button>
         <button class="btn btn-outline" onclick="goHome()">🏠 กลับไปหน้าเลือกโหมด</button>
@@ -903,6 +1004,7 @@
     </div>
 
     <div class="bottom-actions">
+      <button id="summaryNowBtn" class="btn btn-accent" style="display:none;" onclick="showScoreSummary(true)">📊 ดูสรุปคะแนนตอนนี้</button>
       <button class="btn btn-outline" onclick="restartQuiz()">🔄 เริ่มทำโหมดนี้ใหม่</button>
       <button class="btn btn-outline" onclick="goHome()">🏠 กลับไปหน้าเลือกโหมด</button>
     </div>
@@ -912,14 +1014,15 @@
 <!-- Completion Popup Modal -->
 <div id="completeModal" class="modal-overlay" onclick="closeModal()">
   <div class="modal-box" onclick="event.stopPropagation()">
-    <div style="font-size:2.4rem; margin-bottom:6px;">🏆</div>
-    <h2 style="font-size:1.35rem; margin-bottom:6px;">ทำข้อสอบครบทุกข้อแล้ว!</h2>
+    <div style="font-size:2.2rem; margin-bottom:4px;">🏆</div>
+    <h2 id="modalHeading" style="font-size:1.32rem; margin-bottom:6px;">ทำข้อสอบครบทุกข้อแล้ว!</h2>
     <div class="result-score-big" id="modalScoreText">0 / 0</div>
     <div class="result-percent" id="modalPercentText">0%</div>
-    <div class="result-breakdown" style="margin-bottom:20px;">
+    <div class="result-breakdown" style="margin-bottom:14px;">
       <div class="rb-item rb-correct" id="modalCorrectCount">✓ ถูก 0</div>
       <div class="rb-item rb-wrong" id="modalWrongCount">✗ ผิด 0</div>
     </div>
+    <div id="modalWrongChapters" class="wrong-chapters-box"></div>
     <div class="result-actions">
       <button class="btn btn-primary" onclick="closeModal(); restartQuiz();">🔄 ทำอีกครั้ง</button>
       <button class="btn btn-outline" onclick="closeModal(); goHome();">🏠 กลับหน้าเลือกโหมด</button>
@@ -939,6 +1042,7 @@ let currentChapterNum = null;
 let activeQuestions = [];
 let answeredCount = 0;
 let correctCount = 0;
+let wrongByChapter = {};
 
 // ===== DARK MODE =====
 function applyTheme(isDark) {
@@ -988,6 +1092,7 @@ function startQuiz(mode) {
   currentChapterNum = null;
   answeredCount = 0;
   correctCount = 0;
+  wrongByChapter = {};
 
   let selectedChapters = [];
   let modeTitle = '';
@@ -1030,6 +1135,7 @@ function startSingleChapter(chapterNum) {
   currentChapterNum = chapterNum;
   answeredCount = 0;
   correctCount = 0;
+  wrongByChapter = {};
 
   const shouldShuffle = document.getElementById('shuffleSingleChapter').checked;
   activeQuestions = shouldShuffle ? shuffleArray(chObj.questions) : chObj.questions.slice();
@@ -1041,6 +1147,9 @@ function startSingleChapter(chapterNum) {
 function openQuizScreen(modeTitle, showChapterTabs, isShuffled) {
   document.getElementById('headerModeTitle').textContent = modeTitle;
   document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('resultWrongChapters').classList.remove('show');
+  document.getElementById('modalWrongChapters').classList.remove('show');
+  document.getElementById('summaryNowBtn').style.display = 'none';
   document.getElementById('homeScreen').style.display = 'none';
   document.getElementById('quizScreen').style.display = 'block';
 
@@ -1118,6 +1227,10 @@ function selectChoice(qIdx, chosenIdx) {
     card.classList.add('answered-correct');
   } else {
     card.classList.add('answered-wrong');
+    if (!wrongByChapter[item.ch]) {
+      wrongByChapter[item.ch] = { ch: item.ch, title: item.chTitle, count: 0 };
+    }
+    wrongByChapter[item.ch].count++;
   }
 
   for (let c = 0; c < 4; c++) {
@@ -1139,8 +1252,13 @@ function selectChoice(qIdx, chosenIdx) {
   document.getElementById(`exp-${qIdx}`).classList.add('show');
   updateHeaderStats();
 
+  if ((currentMode === 3 || currentMode === 4) && answeredCount > 0 && answeredCount < activeQuestions.length) {
+    document.getElementById('summaryNowBtn').style.display = 'inline-flex';
+  }
+
   if (answeredCount === activeQuestions.length) {
-    showFinalResult();
+    document.getElementById('summaryNowBtn').style.display = 'none';
+    showScoreSummary(false);
   }
 }
 
@@ -1152,21 +1270,82 @@ function updateHeaderStats() {
   document.getElementById('progressBarFill').style.width = `${pct}%`;
 }
 
-function showFinalResult() {
-  const total = activeQuestions.length;
-  const wrong = total - correctCount;
-  const pct = ((correctCount / total) * 100).toFixed(1);
+function buildWrongChaptersHtml() {
+  const wrongEntries = Object.values(wrongByChapter)
+    .filter(item => item.count > 0)
+    .sort((a, b) => b.count - a.count || a.ch - b.ch);
 
-  document.getElementById('finalScoreText').textContent = `${correctCount} / ${total} คะแนน`;
+  if (wrongEntries.length === 0) {
+    return `<div class="perfect-chapters-msg">🌟 ยอดเยี่ยมมาก! ไม่มีข้อที่ตอบผิดเลยในทุกบท</div>`;
+  }
+
+  const totalWrong = wrongEntries.reduce((sum, item) => sum + item.count, 0);
+  const rowsHtml = wrongEntries.map(item => `
+    <div class="wrong-chapter-item">
+      <div class="wrong-chapter-name">บทที่ ${item.ch}: ${item.title}</div>
+      <div class="wrong-chapter-actions">
+        <span class="wrong-count-badge">ผิด ${item.count} / 30 ข้อ</span>
+        <button class="review-ch-btn" onclick="reviewChapter(${item.ch})">ทวนบทนี้ →</button>
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="wrong-chapters-title">
+      <span>📌 สรุปบทที่ตอบผิด (เรียงจากผิดมาก → น้อย)</span>
+      <span class="wrong-chapters-sub">ผิดทั้งหมด ${totalWrong} ข้อ จาก ${wrongEntries.length} บท</span>
+    </div>
+    <div class="wrong-chapter-list">${rowsHtml}</div>
+  `;
+}
+
+function reviewChapter(chapterNum) {
+  closeModal();
+  startSingleChapter(chapterNum);
+}
+
+function showScoreSummary(isPartial) {
+  const total = activeQuestions.length;
+  const denom = isPartial ? answeredCount : total;
+  const wrong = denom - correctCount;
+  const pct = denom > 0 ? ((correctCount / denom) * 100).toFixed(1) : '0.0';
+
+  const heading = isPartial
+    ? `📊 สรุปคะแนนปัจจุบัน (ตอบแล้ว ${answeredCount} / ${total} ข้อ)`
+    : '🎉 ทำแบบทดสอบครบทุกข้อแล้ว!';
+  const modalTitle = isPartial
+    ? `สรุปคะแนนปัจจุบัน (${answeredCount} / ${total} ข้อ)`
+    : 'ทำข้อสอบครบทุกข้อแล้ว!';
+
+  document.getElementById('resultHeading').textContent = heading;
+  document.getElementById('finalScoreText').textContent = `${correctCount} / ${denom} คะแนน`;
   document.getElementById('finalPercentText').textContent = `คิดเป็น ${pct}%`;
   document.getElementById('finalCorrectCount').textContent = `✓ ตอบถูก ${correctCount} ข้อ`;
   document.getElementById('finalWrongCount').textContent = `✗ ตอบผิด ${wrong} ข้อ`;
-  document.getElementById('resultCard').classList.add('show');
 
-  document.getElementById('modalScoreText').textContent = `${correctCount} / ${total} คะแนน`;
+  document.getElementById('modalHeading').textContent = modalTitle;
+  document.getElementById('modalScoreText').textContent = `${correctCount} / ${denom} คะแนน`;
   document.getElementById('modalPercentText').textContent = `คิดเป็น ${pct}%`;
   document.getElementById('modalCorrectCount').textContent = `✓ ถูก ${correctCount}`;
   document.getElementById('modalWrongCount').textContent = `✗ ผิด ${wrong}`;
+
+  const resultWrongEl = document.getElementById('resultWrongChapters');
+  const modalWrongEl = document.getElementById('modalWrongChapters');
+
+  if (currentMode === 3 || currentMode === 4) {
+    const breakdownHtml = buildWrongChaptersHtml();
+    resultWrongEl.innerHTML = breakdownHtml;
+    modalWrongEl.innerHTML = breakdownHtml;
+    resultWrongEl.classList.add('show');
+    modalWrongEl.classList.add('show');
+  } else {
+    resultWrongEl.innerHTML = '';
+    modalWrongEl.innerHTML = '';
+    resultWrongEl.classList.remove('show');
+    modalWrongEl.classList.remove('show');
+  }
+
+  document.getElementById('resultCard').classList.add('show');
   document.getElementById('completeModal').classList.add('show');
 }
 
