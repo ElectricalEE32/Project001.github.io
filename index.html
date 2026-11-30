@@ -149,14 +149,14 @@
 
             <form id="loginForm" class="auth-form">
                 <input type="text" id="loginId" placeholder="รหัสนักศึกษา" required autocomplete="username">
-                <input type="password" id="loginPass" placeholder="รหัสผ่าน (EE + รุ่น เช่น EE32)" required autocomplete="current-password">
+                <input type="password" id="loginPass" placeholder="รหัสผ่าน (สาขา + รุ่น เช่น EE32)" required autocomplete="current-password">
                 <button type="submit" id="loginBtn" class="auth-submit">เข้าสู่ระบบ</button>
             </form>
 
             <form id="registerForm" class="auth-form" style="display: none;">
                 <input type="text" id="regId" placeholder="รหัสนักศึกษา" required autocomplete="off">
-                <input type="number" id="regCohort" placeholder="รุ่น (ตัวเลข เช่น 32)" min="1" max="999" required autocomplete="off">
-                <div class="auth-hint">🔑 รหัสผ่านของคุณคือ <b>EE</b> ตามด้วยเลขรุ่น<br>เช่น รุ่น 32 → รหัสผ่านคือ <b>EE32</b></div>
+                <input type="number" id="regCohort" placeholder="สาขา + รุ่น เช่น EE32" min="1" max="999" required autocomplete="off">
+                <div class="auth-hint">🔑 รหัสผ่านของคุณคือ สาขา + รุ่น เช่น EE32 </div>
                 <button type="submit" id="regBtn" class="auth-submit">สมัครสมาชิก</button>
             </form>
 
