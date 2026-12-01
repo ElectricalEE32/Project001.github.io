@@ -187,6 +187,7 @@
 						<li onclick="filterExams('highvolt')" id="menu-highvolt">⚡ Highvolt</li>
 						<li onclick="filterExams('Measure')" id="menu-Measure">📐 Measurement</li>
 						<li onclick="filterExams('Energy')" id="menu-Energy">♻️ Energy</li>
+						<li onclick="filterExams('Protection')" id="menu-Energy"> Protection</li>
                     </ul>
                 </li>
 
@@ -400,6 +401,7 @@
 						else if (fileNameLower.includes("asean")) fileCategory = "Asean";
 						else if (fileNameLower.includes("adol")) fileCategory = "Adol";
 						else if (fileNameLower.includes("energy")) fileCategory = "Energy";
+						else if (fileNameLower.includes("protection")) fileCategory = "Protection";
 
                         let displayName = file.name.replace('.html', '').replace('.pdf', '');
 
