@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อสอบ กว. Power System Protection (บทที่ 84 & 85-86)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-border: #dc2626;
+      --err-text: #7f1d1d;
+      --exp-bg: #f0f9ff;
+      --exp-border: #0284c7;
+      --badge-86-bg: #fef3c7;
+      --badge-86-text: #92400e;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: #172554;
+      --ok-bg: #052e16;
+      --ok-border: #22c55e;
+      --ok-text: #bbf7d0;
+      --err-bg: #450a0a;
+      --err-border: #ef4444;
+      --err-text: #fecaca;
+      --exp-bg: #0c1929;
+      --exp-border: #38bdf8;
+      --badge-86-bg: #451a03;
+      --badge-86-text: #fde68a;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Sarabun', 'Noto Sans Thai', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .pill.ok { color: var(--ok-border); }
+    .pill.err { color: var(--err-border); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent-hover); color: #fff; }
+    button.danger {
+      border-color: var(--err-border);
+      color: var(--err-border);
+    }
+    button.danger:hover {
+      background: var(--err-bg);
+    }
+
+    .progress-wrap {
+      max-width: 960px;
+      margin: 8px auto 0;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+
+    /* Home Screen */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .chapter-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .chap-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      width: fit-content;
+    }
+    .chapter-card h2 {
+      margin: 6px 0 4px;
+      font-size: 1.25rem;
+    }
+    .chapter-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .chap-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Quiz View */
+    .section-divider {
+      margin: 28px 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--badge-86-bg);
+      color: var(--badge-86-text);
+      font-weight: 700;
+      border-left: 5px solid #d97706;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .q-badge-86 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--badge-86-bg);
+      color: var(--badge-86-text);
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .q-visual {
+      margin: 10px 0 16px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .choices {
+      display: grid;
+      gap: 9px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-key {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+    .choice-btn.correct .choice-key {
+      background: var(--ok-border);
+      border-color: var(--ok-border);
+      color: #fff;
+    }
+
+    .choice-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 700;
+    }
+    .choice-btn.wrong .choice-key {
+      background: var(--err-border);
+      border-color: var(--err-border);
+      color: #fff;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--exp-bg);
+      border-left: 4px solid var(--exp-border);
+      font-size: 0.94rem;
+      display: none;
+    }
+    .explanation.show { display: block; }
+    .exp-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .exp-title.is-ok { color: var(--ok-border); }
+    .exp-title.is-err { color: var(--err-border); }
+
+    /* Summary Box */
+    .summary-box {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 26px 22px;
+      text-align: center;
+      margin-top: 28px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .summary-box.show { display: block; }
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+    .summary-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .bottom-nav-always {
+      margin-top: 22px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    svg { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="topTitle">⚡ ข้อสอบ Power System Protection</div>
+
+      <div class="status-pills hidden" id="quizStatus">
+        <span class="pill" id="statProgress">ทำแล้ว 0/0</span>
+        <span class="pill ok" id="statCorrect">ถูก 0</span>
+        <span class="pill err" id="statWrong">ผิด 0</span>
+      </div>
+
+      <div class="actions">
+        <button id="btnBackTop" class="hidden" onclick="goHome()">← กลับหน้าเลือกบท</button>
+        <button id="btnRestartTop" class="danger hidden" onclick="restartQuiz()">↻ เริ่มทำใหม่</button>
+        <button id="btnTheme" onclick="toggleTheme()">🌙 โหมดมืด</button>
+      </div>
+    </div>
+    <div class="progress-wrap hidden" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- หน้าเลือกบท -->
+    <section id="homeView">
+      <div class="hero">
+        <h1>คลังข้อสอบ กว. วิชา Power System Protection</h1>
+        <p>เลือกบทที่ต้องการฝึกทำ ข้อสอบเรียงหน้าเดียว กดเลือกแล้วเฉลยพร้อมคำอธิบายทันที</p>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-card" onclick="startChapter('84')">
+          <div>
+            <span class="chap-tag">บทที่ 84</span>
+            <h2>Protection Devices and Protection Systems</h2>
+            <p>หลักการตรวจจับ Fault, รหัสอุปกรณ์ ANSI (21, 27, 40, 46, 47, 49, 50, 51, 52, 59, 67, 81, 87), สัญลักษณ์ IEC 60617 และโครงสร้างรีเลย์</p>
+          </div>
+          <div class="chap-meta">
+            <span>ข้อที่ 1 – 65 (65 ข้อ)</span>
+            <span>เริ่มทำข้อสอบ →</span>
+          </div>
+        </div>
+
+        <div class="chapter-card" onclick="startChapter('85')">
+          <div>
+            <span class="chap-tag">บทที่ 85 + รวมบทที่ 86</span>
+            <h2>Overcurrent, Earth Fault & Differential Protection</h2>
+            <p>การทำ Discrimination, Grading Margin, สัญลักษณ์ IEC, คำนวณ PSM / TMS / Curve (SI, VI, EI, LTI), Directional Relay และ Differential Protection (บทที่ 86)</p>
+          </div>
+          <div class="chap-meta">
+            <span>ข้อที่ 66 – 122 (57 ข้อ)</span>
+            <span>เริ่มทำข้อสอบ →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- หน้าทำข้อสอบ -->
+    <section id="quizView" class="hidden">
+      <div id="questionsContainer"></div>
+
+      <!-- กล่องสรุปคะแนน (แสดงอัตโนมัติเมื่อตอบครบทุกข้อ) -->
+      <div class="summary-box" id="summaryBox">
+        <h2>สรุปผลคะแนน</h2>
+        <div class="score-big" id="finalScoreText">0 / 0</div>
+        <p id="finalPercentText"></p>
+        <div class="summary-actions">
+          <button class="primary" onclick="restartQuiz()">↻ เริ่มทำบทนี้ใหม่</button>
+          <button onclick="goHome()">← กลับไปหน้าเลือกบท</button>
+        </div>
+      </div>
+
+      <!-- แถบปุ่มควบคุมด้านล่าง (แสดงตลอดแม้ยังทำไม่ครบ) -->
+      <div class="bottom-nav-always">
+        <span id="bottomHint" style="color: var(--muted); font-size: 0.92rem;">ตอบให้ครบทุกข้อเพื่อดูสรุปคะแนนรวม</span>
+        <div class="actions">
+          <button onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ ขึ้นด้านบน</button>
+          <button class="danger" onclick="restartQuiz()">↻ เริ่มทำใหม่</button>
+          <button class="primary" onclick="goHome()">← กลับหน้าเลือกบท</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- ตัวสร้างสัญลักษณ์ IEC 60617 และแผนภาพ SVG ----------
+    function iecSvg(kind) {
+      const box = (inner) => `
+        <svg width="96" height="68" viewBox="0 0 96 68" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect x="4" y="4" width="88" height="60" fill="none" stroke="currentColor" stroke-width="2.4" rx="3"/>
+          ${inner}
+        </svg>`;
+      const txt = (x, y, s, sz = 24) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="${sz}" fill="currentColor">${s}</text>`;
+      const gt = (x, y) => `<polyline points="${x-7},${y-11} ${x+7},${y} ${x-7},${y+11}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const lt = (x, y) => `<polyline points="${x+7},${y-11} ${x-7},${y} ${x+7},${y+11}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const earth = (x, y) => `
+        <line x1="${x}" y1="${y-12}" x2="${x}" y2="${y}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${x-9}" y1="${y}" x2="${x+9}" y2="${y}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${x-6}" y1="${y+4}" x2="${x+6}" y2="${y+4}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${x-3}" y1="${y+8}" x2="${x+3}" y2="${y+8}" stroke="currentColor" stroke-width="2"/>`;
+      const dtBar = `
+        <line x1="20" y1="53" x2="76" y2="53" stroke="currentColor" stroke-width="2"/>
+        <line x1="20" y1="48" x2="20" y2="58" stroke="currentColor" stroke-width="2"/>
+        <line x1="76" y1="48" x2="76" y2="58" stroke="currentColor" stroke-width="2"/>`;
+      const invBar = `${dtBar}<path d="M 43 43 Q 46 56 60 58" fill="none" stroke="currentColor" stroke-width="2"/>`;
+      const arrowTop = `
+        <line x1="22" y1="16" x2="74" y2="16" stroke="currentColor" stroke-width="2"/>
+        <line x1="22" y1="11" x2="22" y2="21" stroke="currentColor" stroke-width="2"/>
+        <polyline points="46,11 54,16 46,21" fill="none" stroke="currentColor" stroke-width="2"/>`;
+
+      switch (kind) {
+        case 'id': return box(`${txt(40, 42, 'I', 28)}<text x="56" y="48" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="18" fill="currentColor">d</text>`);
+        case 'i_gt': return box(`${txt(34, 42, 'I', 26)}${gt(60, 34)}`);
+        case 'i_dt': return box(`${txt(34, 34, 'I', 24)}${gt(58, 27)}${dtBar}`);
+        case 'i_inv': return box(`${txt(34, 34, 'I', 24)}${gt(58, 27)}${invBar}`);
+        case 'i_dir': return box(`${arrowTop}${txt(34, 52, 'I', 24)}${gt(58, 44)}`);
+        case 'ie_dt': return box(`${txt(24, 34, 'I', 24)}${earth(45, 29)}${gt(68, 27)}${dtBar}`);
+        case 'ie_inv': return box(`${txt(24, 34, 'I', 24)}${earth(45, 29)}${gt(68, 27)}${invBar}`);
+        case 'ie_dir': return box(`${arrowTop}${txt(24, 52, 'I', 24)}${earth(45, 47)}${gt(68, 44)}`);
+        case 'i2_gt': return box(`${txt(28, 42, 'I', 26)}<text x="39" y="48" font-family="Times New Roman, serif" font-style="italic" font-weight="700" font-size="16" fill="currentColor">2</text>${gt(62, 34)}`);
+        case 'z_lt': return box(`${txt(34, 42, 'Z', 26)}${lt(60, 34)}`);
+        case 'theta_gt': return box(`${txt(34, 42, 'θ', 26)}${gt(60, 34)}`);
+        case 'thermal': return box(`<polyline points="20,42 36,42 36,24 60,24 60,42 76,42" fill="none" stroke="currentColor" stroke-width="2.6"/>`);
+        case 'p_dir': return box(`${arrowTop}${txt(34, 52, 'P', 24)}${gt(58, 44)}`);
+        case 'f_gt': return box(`${txt(34, 42, 'f', 26)}${gt(60, 34)}`);
+        case 'u_lt': return box(`${txt(34, 42, 'U', 26)}${lt(60, 34)}`);
+        default: return '';
+      }
+    }
+
+    function radialSvg(id) {
+      if (id === 'q116') {
+        return `
+        <svg width="680" height="225" viewBox="0 0 680 225" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="70" r="26" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M 35 70 Q 41 56 48 70 T 61 70" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="48" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Utility</text>
+          <line x1="74" y1="70" x2="120" y2="70" stroke="currentColor" stroke-width="2.2"/>
+          <line x1="120" y1="36" x2="120" y2="104" stroke="currentColor" stroke-width="4.5"/>
+          <text x="120" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Bus B</text>
+
+          <line x1="120" y1="70" x2="345" y2="70" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="148" y="61" width="18" height="18" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+          <path d="M 196 70 A 8 8 0 0 1 212 70 A 8 8 0 0 1 228 70" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="212" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CT 200/5</text>
+          <line x1="212" y1="70" x2="212" y2="102" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="212" cy="122" r="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="212" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">RB</text>
+          <text x="238" y="125" font-size="12" font-weight="600" fill="currentColor">Is = 5 A</text>
+          <text x="212" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TMS_B = ?</text>
+
+          <line x1="345" y1="36" x2="345" y2="104" stroke="currentColor" stroke-width="4.5"/>
+          <text x="345" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Bus A</text>
+
+          <line x1="345" y1="70" x2="620" y2="70" stroke="currentColor" stroke-width="2.2"/>
+          <polygon points="620,64 632,70 620,76" fill="currentColor"/>
+          <text x="654" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">LOAD</text>
+
+          <rect x="372" y="61" width="18" height="18" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+          <path d="M 418 70 A 8 8 0 0 1 434 70 A 8 8 0 0 1 450 70" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="434" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CT 100/5</text>
+          <line x1="434" y1="70" x2="434" y2="102" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="434" cy="122" r="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="434" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">RA</text>
+          <text x="460" y="125" font-size="12" font-weight="600" fill="currentColor">Is = 5 A</text>
+          <text x="434" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TMS_A = 0.05</text>
+
+          <text x="555" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">F</text>
+          <polyline points="555,70 547,92 560,92 550,116" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+          <text x="555" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">IFmax = 1,000 A</text>
+
+          <rect x="175" y="176" width="330" height="38" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="340" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">SI Curve :  t = [ 0.14 / (PSM^0.02 − 1) ] × TMS</text>
+        </svg>`;
+      }
+      return `
+        <svg width="700" height="230" viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="45" cy="70" r="25" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M 33 70 Q 39 56 45 70 T 57 70" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="45" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Utility</text>
+          <line x1="70" y1="70" x2="112" y2="70" stroke="currentColor" stroke-width="2.2"/>
+          <line x1="112" y1="36" x2="112" y2="104" stroke="currentColor" stroke-width="4.5"/>
+          <text x="112" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Bus B</text>
+
+          <line x1="112" y1="70" x2="365" y2="70" stroke="currentColor" stroke-width="2.2"/>
+          <rect x="135" y="61" width="18" height="18" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+          <path d="M 180 70 A 8 8 0 0 1 196 70 A 8 8 0 0 1 212 70" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="196" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CT 600/5</text>
+          <line x1="196" y1="70" x2="196" y2="102" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="196" cy="122" r="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="196" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">RB</text>
+          <text x="222" y="125" font-size="12" font-weight="600" fill="currentColor">Is = 5 A</text>
+          <text x="196" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TMS_B = ?</text>
+
+          <text x="315" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">F2</text>
+          <polyline points="315,70 307,92 320,92 310,116" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+          <text x="315" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">IFmax = 3,600 A</text>
+
+          <line x1="365" y1="36" x2="365" y2="104" stroke="currentColor" stroke-width="4.5"/>
+          <text x="365" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Bus A</text>
+
+          <line x1="365" y1="70" x2="625" y2="70" stroke="currentColor" stroke-width="2.2"/>
+          <polygon points="625,64 637,70 625,76" fill="currentColor"/>
+          <text x="665" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">LOAD</text>
+          <text x="665" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">250 A</text>
+
+          <rect x="388" y="61" width="18" height="18" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
+          <path d="M 432 70 A 8 8 0 0 1 448 70 A 8 8 0 0 1 464 70" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="448" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CT 300/5</text>
+          <line x1="448" y1="70" x2="448" y2="102" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="448" cy="122" r="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="448" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">RA</text>
+          <text x="474" y="125" font-size="12" font-weight="600" fill="currentColor">Is = 5 A</text>
+          <text x="448" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TMS_A = 0.05</text>
+
+          <text x="572" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">F1</text>
+          <polyline points="572,70 564,92 577,92 567,116" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+          <text x="572" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">IFmax = 2,100 A</text>
+
+          <rect x="190" y="180" width="320" height="38" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="350" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">EI Curve :  t = [ 80 / (PSM² − 1) ] × TMS</text>
+        </svg>`;
+    }
+
+    // ---------- ฐานข้อมูลข้อสอบทั้งหมด 122 ข้อ ----------
+    const QUESTIONS = [
+      // ==================== บทที่ 84 (ข้อ 1–65) ====================
+      { n:1, ch:'84', q:'รีเลย์หมายเลข 50 (Relay Device Number 50) หมายถึง รีเลย์อะไร',
+        o:['Undervoltage Relay','Instantaneous Overcurrent Relay','AC Time Overcurrent Relay','Frequency Relay'], a:1,
+        e:'ตามมาตรฐาน ANSI/IEEE C37.2 รหัส 50 คือ Instantaneous Overcurrent Relay (รีเลย์กระแสเกินแบบทำงานทันที) ส่วน 27=Undervoltage, 51=AC Time Overcurrent, 81=Frequency' },
+      { n:2, ch:'84', q:'ข้อใดไม่ใช่วิธีการตรวจจับความผิดพร่อง (Faults) ในระบบไฟฟ้า ของรีเลย์',
+        o:['การตรวจวัดระดับ (Level Detection)','การเปรียบเทียบความแตกต่างของกระแส (Differential Current Comparison)','การเปรียบเทียบมุมเฟส (Phase Angle Comparison)','การเปรียบเทียบความเร็วในการไหลของกระแสเมื่อเกิดลัดวงจร'], a:3,
+        e:'วิธีการตรวจจับ Fault ของรีเลย์ ได้แก่ การตรวจวัดระดับ (Level), การเปรียบเทียบขนาด (Magnitude), การเปรียบเทียบผลต่าง (Differential), การเปรียบเทียบมุมเฟส (Phase Angle) และการตรวจจับฮาร์มอนิก ไม่มีการเปรียบเทียบ "ความเร็วในการไหลของกระแส"' },
+      { n:3, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'id',
+        o:['Negative Sequence Relay','Differential Relay','Definite Time Earth Fault Overcurrent Relay','Directional Overcurrent Relay'], a:1,
+        e:'สัญลักษณ์ Id (อักษร I ห้อย d ย่อมาจาก differential current) ในมาตรฐาน IEC 60617 หมายถึง รีเลย์ผลต่าง (Differential Relay)' },
+      { n:4, ch:'84', q:'Overcurrent Relays แบบไม่มีทิศทาง ใช้หลักการตรวจจับการเกิดผิดพร่อง (Faults) ด้วยวิธีใด',
+        o:['การตรวจวัดระดับ','การเปรียบเทียบมุมเฟส','การเปรียบเทียบขนาดกำลังไฟฟ้า','การเปรียบเทียบความแตกต่างของกระแส'], a:0,
+        e:'รีเลย์กระแสเกินแบบไม่มีทิศทางจะตรวจวัดระดับกระแส (Level Detection) หากกระแสสูงเกินค่าปรับตั้ง (Pickup Value) รีเลย์ก็จะเริ่มทำงาน' },
+      { n:5, ch:'84', q:'Under Voltage Relay ใช้หลักการตรวจจับการเกิดผิดพร่อง (Faults) ด้วยวิธีใด',
+        o:['การเปรียบเทียบมุมเฟส','การเปรียบเทียบความแตกต่างของกระแส','การเปรียบเทียบขนาดกำลังไฟฟ้า','การตรวจวัดระดับ'], a:3,
+        e:'Undervoltage Relay ใช้การตรวจวัดระดับ (Level Detection) โดยจะทำงานเมื่อระดับแรงดันลดต่ำลงกว่าค่าที่ปรับตั้งไว้' },
+      { n:6, ch:'84', q:'ค่า Pick up Value ของรีเลย์ หมายถึงข้อใด',
+        o:['ค่าการปรับตั้งที่ให้รีเลย์หยุดทำงาน','ค่าการปรับตั้งเพื่อชดเชยให้คุณสมบัติการทำงานของรีเลย์ดีขึ้น','ค่าการปรับตั้งรีเลย์ให้เริ่มทำงาน','ค่าตัวคูณปรับตั้งเพื่อเร่งให้รีเลย์ทำงานเร็วขึ้นช่วยลดความเสียหายให้น้อยลง'], a:2,
+        e:'Pickup Value คือค่าปริมาณทางไฟฟ้าต่ำสุด (หรือสูงสุดในกรณี Under-relay) ที่ปรับตั้งไว้เพื่อให้รีเลย์เริ่มทำงาน (Operate)' },
+      { n:7, ch:'84', q:'รีเลย์ต่อไปนี้ ข้อใดไม่ใช่ Distance Relay',
+        o:['Quadrilateral','Lenticular','Mho','High Impedance Relay'], a:3,
+        e:'Quadrilateral, Lenticular และ Mho ล้วนเป็นลักษณะสมบัติ (Characteristic) บนระนาบ R-X ของ Distance Relay ส่วน High Impedance Relay จัดเป็น Differential Relay' },
+      { n:8, ch:'84', q:'รีเลย์ชนิดใดต่อไปนี้ที่ใช้หลักการตรวจจับ Faults ในระบบไฟฟ้า ด้วยวิธีการเปรียบเทียบขนาด (Magnitude Comparison)',
+        o:['Directional Overcurrent Relay','Distance Relay','Current Balance Relay','Differential Relay'], a:2,
+        e:'Current Balance Relay ตรวจจับความผิดพร่องโดยเปรียบเทียบขนาดกระแสระหว่างวงจรขนานหรือระหว่างเฟส (Magnitude Comparison)' },
+      { n:9, ch:'84', q:'การตรวจจับ Faults ในระบบไฟฟ้า ด้วยวิธีการเปรียบเทียบมุมเฟส (Phase Angle Comparison) โดยทั่วไปจะใช้ปริมาณใดเพื่อนำมาเปรียบเทียบหามุมเฟส',
+        o:['ใช้ค่ากระแสไฟฟ้า และ แรงดันไฟฟ้า','ใช้ค่ากำลังไฟฟ้า และ กระแสไฟฟ้า','ใช้ค่ากำลังไฟฟ้า และ แรงดันไฟฟ้า','ใช้ค่ากระแส Negative Sequence และ Positive Sequence เมื่อเกิด Fault'], a:0,
+        e:'การเปรียบเทียบมุมเฟสโดยทั่วไปจะเปรียบเทียบมุมระหว่างกระแสไฟฟ้า (Operating Quantity) กับแรงดันไฟฟ้าอ้างอิง (Polarizing Quantity) เพื่อบอกทิศทางของ Fault' },
+      { n:10, ch:'84', q:'รีเลย์ชนิดใดต่อไปนี้ ที่ใช้หลักการตรวจจับ Faults โดยนำวิธีการเปรียบเทียบมุมเฟส (Phase Angle Comparison) มาใช้ร่วมด้วย',
+        o:['Differential Relay','Directional Overcurrent Relay','Frequency Relay','Current Balance Relay'], a:1,
+        e:'Directional Overcurrent Relay ต้องเปรียบเทียบมุมเฟสระหว่างกระแสกับปริมาณอ้างอิง (Polarizing) เพื่อตรวจสอบว่ากระแส Fault ไหลไปในทิศทางที่ต้องปลดวงจรหรือไม่' },
+      { n:11, ch:'84', q:'ข้อใดต่อไปนี้ กล่าวถึง Electromagnetic Relays ผิดจากความเป็นจริง',
+        o:['Electromagnetic Induction Relay อาศัยแรงดึงดูดแม่เหล็กไฟฟ้าเพื่อบังคับให้ Relay Contact เปลี่ยนสถานะ','Electromechanical Relay อาศัยแรงดึงดูดหรือแรงบิดทางไฟฟ้ากลมาทำเป็นรีเลย์','Electromagnetic Attraction Relay จะทำงานแบบทันทีทันใด (Instantaneous) โดยไม่มีการหน่วงเวลา','Electromechanical Relay เป็นรีเลย์แบบเก่า ที่ไม่สามารถเก็บบันทึกข้อมูลทางไฟฟ้าใดๆ ได้'], a:0,
+        e:'ข้อ 1 ผิด เพราะ Electromagnetic Induction Relay อาศัย "แรงบิดจากการเหนี่ยวนำแม่เหล็กไฟฟ้า" (Induction Torque) ทำให้จานหรือถ้วยหมุน ไม่ใช่แรงดึงดูดแม่เหล็กไฟฟ้า (ซึ่งเป็นหลักการของ Attraction Relay)' },
+      { n:12, ch:'84', q:'ข้อใดไม่ใช่คุณสมบัติของ Digital Relay',
+        o:['เป็น Multiphase Multifunction Relay','สามารถบันทึกเหตุการณ์หรือข้อมูลทางสถิติการเกิด Fault ในระบบได้','สามารถวัดและแสดงผลค่าปริมาณทางไฟฟ้าของระบบได้ เช่น กระแส แรงดัน วัตต์ โวลต์แอมแปร์ เป็นต้น','เป็น Single Phase / Single Function Relay'], a:3,
+        e:'Digital Relay (Microprocessor Relay) สามารถรวมหลายฟังก์ชันป้องกันและป้องกันได้ครบทุกเฟสในเครื่องเดียว (Multiphase/Multifunction) ไม่ใช่ Single Phase / Single Function แบบรีเลย์กลรุ่นเก่า' },
+      { n:13, ch:'84', q:'รีเลย์ชนิดใดต่อไปนี้ อาศัยหลักการใช้ทั้งปริมาณกระแส และแรงดันเพื่อกระตุ้นให้รีเลย์ทำงาน',
+        o:['รีเลย์ระยะทาง (Distance Relay)','รีเลย์วัดค่ากระแสผลต่าง (Current Differential Relay)','รีเลย์ตรวจจับความถี่ต่ำ (Underfrequency Relay)','รีเลย์กระแสเกินแบบไม่มีทิศทาง (Non-Directional Overcurrent Relay)'], a:0,
+        e:'Distance Relay คำนวณค่าอิมพีแดนซ์ Z = V/I จึงจำเป็นต้องรับสัญญาณทั้งแรงดัน (จาก VT) และกระแส (จาก CT)' },
+      { n:14, ch:'84', q:'รีเลย์ Number 87 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Instantaneous Overcurrent Relay','Distance Relay','Differential Protective Relay','Reverse-Phase or Phase-Balance Current Relay'], a:2,
+        e:'ANSI 87 คือ Differential Protective Relay (รีเลย์ป้องกันแบบผลต่างกระแส)' },
+      { n:15, ch:'84', q:'รีเลย์ Number 51 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Ground Protective Relay','AC Time Overcurrent Relay','Reverse-Phase or Phase-Balance Current Relay','Instantaneous Overcurrent Relay'], a:1,
+        e:'ANSI 51 คือ AC Time Overcurrent Relay (รีเลย์กระแสเกินแบบหน่วงเวลา)' },
+      { n:16, ch:'84', q:'รีเลย์ Number 21 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Ground Protective Relay','AC Time Overcurrent Relay','Distance Relay','Reverse-Phase or Phase-Balance Current Relay'], a:2,
+        e:'ANSI 21 คือ Distance Relay (รีเลย์ระยะทาง)' },
+      { n:17, ch:'84', q:'รีเลย์ Number 67 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['AC Time Overcurrent Relay','Reverse-Phase or Phase-Balance Current Relay','Ground Protective Relay','AC Directional Overcurrent Relay'], a:3,
+        e:'ANSI 67 คือ AC Directional Overcurrent Relay (รีเลย์กระแสเกินแบบรู้ทิศทาง)' },
+      { n:18, ch:'84', q:'รีเลย์ Number 49 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Thermal Relay','Under Voltage Relay','Instantaneous Overcurrent Relay','Ground Protective Relay'], a:0,
+        e:'ANSI 49 คือ Machine or Transformer Thermal Relay (รีเลย์ป้องกันความร้อนเกิน)' },
+      { n:19, ch:'84', q:'ข้อใดเป็นหลักการตรวจจับการเกิดความผิดพร่อง (Detection of Fault) ของรีเลย์',
+        o:['รีเลย์ทำงานเมื่อปริมาณทางไฟฟ้าในระบบมีค่าสูงกว่าระดับที่ปรับตั้ง','รีเลย์ทำงานเมื่อปริมาณทางไฟฟ้าในระบบมีค่าต่ำกว่าระดับที่ปรับตั้ง','รีเลย์ทำงานเมื่อปริมาณทางไฟฟ้า 2 ค่ามีผลต่างมากเกินกว่าระดับที่ปรับตั้ง','ถูกทุกข้อ'], a:3,
+        e:'รีเลย์ป้องกันมีทั้งแบบ Over (ทำงานเมื่อสูงกว่าค่าตั้ง เช่น 50/51/59), แบบ Under (ทำงานเมื่อต่ำกว่าค่าตั้ง เช่น 27/81U/21) และแบบ Differential (ทำงานเมื่อผลต่างเกินค่าตั้ง เช่น 87)' },
+      { n:20, ch:'84', q:'High Impedance Relay จัดเป็นรีเลย์ประเภทใด',
+        o:['รีเลย์ระยะทาง (Distance Relay)','รีเลย์ผลต่าง (Differential Relay)','รีแอกแตนซ์รีเลย์ (Reactance Relay)','อิมพีแดนซ์รีเลย์ (Impedance Relay)'], a:1,
+        e:'High Impedance Relay เป็นรูปแบบหนึ่งของ Differential Relay (87) ที่ต่อความต้านทานสูงอนุกรมกับคอยล์รีเลย์เพื่อลดปัญหา CT อิ่มตัวเมื่อเกิด External Fault นิยมใช้ป้องกัน Busbar' },
+      { n:21, ch:'84', q:'อุปกรณ์หลักที่ใช้ในการป้องกันระบบไฟฟ้า มีอะไรบ้าง',
+        o:['Fuse, Circuit Breaker และ Cutout','Fuse, Circuit Breaker และ Delay','Fuse, Circuit Breaker และ Relay','Circuit Breaker, Cutout และ Relay'], a:2,
+        e:'อุปกรณ์ป้องกันหลักในระบบไฟฟ้ากำลัง ได้แก่ ฟิวส์ (Fuse), เซอร์กิตเบรกเกอร์ (Circuit Breaker) และรีเลย์ป้องกัน (Protective Relay)' },
+      { n:22, ch:'84', q:'อุปกรณ์ในข้อใดต่อไปนี้ ที่ไม่ใช่อุปกรณ์พื้นฐานในการป้องกันระบบไฟฟ้ากำลัง',
+        o:['ฟิวส์','รีเลย์','เซอร์กิตเบรกเกอร์','แมกเนติกคอนแทคเตอร์'], a:3,
+        e:'Magnetic Contactor เป็นอุปกรณ์สวิตช์สำหรับตัดต่อวงจรโหลดปกติ ไม่มีความสามารถตัดกระแสลัดวงจรสูง (Fault Current) จึงไม่ใช่อุปกรณ์ป้องกันพื้นฐานของระบบไฟฟ้ากำลัง' },
+      { n:23, ch:'84', q:'รีเลย์ชนิด Electro-mechanical Relay ถ้าต้องการให้เป็น High Speed Relay จะต้องใช้โครงสร้างของรีเลย์แบบใด',
+        o:['แบบ Split Ring','แบบ Induction Disc','แบบ Induction Cup','แบบ Attractive Armature'], a:3,
+        e:'โครงสร้างแบบ Attractive Armature (แรงดูดแม่เหล็กไฟฟ้า) มีระยะเคลื่อนที่สั้นและไม่มีความเฉื่อยจากการหมุนจาน ทำให้ทำงานได้เร็วมากแบบ Instantaneous / High Speed' },
+      { n:24, ch:'84', q:'การต่อหม้อแปลงกระแส (CT) เพื่อตรวจจับ Zero-Sequence นั้น มีประโยชน์อย่างไร',
+        o:['เพื่อใช้ป้องกัน Phase Fault','เพื่อใช้ป้องกัน Earth Fault','เพื่อใช้ป้องกัน Under Voltage','เพื่อใช้ในการป้องกันแบบ Differential'], a:1,
+        e:'กระแส Zero-Sequence (I0 = (Ia+Ib+Ic)/3) จะเกิดขึ้นเมื่อมีกระแสไหลลงดิน ดังนั้นการต่อ CT เพื่อตรวจจับ Zero-Sequence จึงใช้ป้องกันความผิดพร่องลงดิน (Earth Fault)' },
+      { n:25, ch:'84', q:'Voltage Relay ไม่สามารถนำมาใช้งานในลักษณะใดต่อไปนี้ได้',
+        o:['ใช้ตรวจจับก่อนการทำ Synchronism Check','ใช้ตรวจจับการกลับเฟส','ใช้ตรวจสอบความผิดปกติด้านความร้อนร่วมกับ Bimetal','ใช้ตรวจจับเพื่อป้องกัน Motor ขณะเริ่มเดินเครื่อง'], a:2,
+        e:'การตรวจสอบความผิดปกติด้านความร้อนร่วมกับแผ่นโลหะคู่ (Bimetal) อาศัยความร้อนจากกระแสไฟฟ้า (Thermal Overload Relay) ไม่ใช่การทำงานของ Voltage Relay' },
+      { n:26, ch:'84', q:'หลักการตรวจจับ Faults ของรีเลย์โดยทั่วไป ในระบบไฟฟ้าที่มีการต่อลงดินที่ดี มักจะตรวจจับจากการตรวจค่าเชิงปริมาณทางไฟฟ้าของค่าใด',
+        o:['ค่ากระแสที่เพิ่มขึ้นและแรงดันที่เพิ่มขึ้น','ค่ากระแสที่เพิ่มขึ้นและแรงดันที่ลดลง','ค่ากระแสที่เพิ่มขึ้นและความต้านทานที่เพิ่มขึ้น','ค่ากระแสที่เพิ่มขึ้นและกำลังไฟฟ้าที่เพิ่มขึ้น'], a:1,
+        e:'เมื่อเกิดลัดวงจรในระบบที่ต่อลงดินอย่างดี อิมพีแดนซ์วงจรจะลดลงมาก ทำให้กระแสไฟฟ้าพุ่งสูงขึ้นอย่างรวดเร็ว และแรงดันไฟฟ้าบริเวณจุดเกิดเหตุตกต่ำลง' },
+      { n:27, ch:'84', q:'Voltage Restraint Overcurrent Relay ใช้ปริมาณใดเป็น Pick up Value',
+        o:['ใช้ทั้งค่ากระแสและความถี่ ที่เปลี่ยนแปลงไป','ใช้ทั้งค่าแรงดันและความถี่ ที่เปลี่ยนแปลงไป','ใช้ทั้งค่ากระแสและแรงดัน ที่เปลี่ยนแปลงไป','ใช้ทั้งกระแสและอิมพีแดนซ์ ที่เปลี่ยนแปลงไป'], a:2,
+        e:'Voltage Restraint Overcurrent Relay (51V) จะปรับลดค่า Pickup ของกระแสลงตามสัดส่วนของแรงดันที่ตกลง จึงอาศัยทั้งค่ากระแสและแรงดันที่เปลี่ยนแปลงไป' },
+      { n:28, ch:'84', q:'Pressure Relay ใช้เพื่อป้องกันอุปกรณ์ใดต่อไปนี้',
+        o:['เครื่องกำเนิดไฟฟ้า','หม้อแปลงกำลังแบบฉนวนน้ำมัน','คาปาซิเตอร์','อุปกรณ์ที่ใช้ก๊าซ SF6 เป็นฉนวน'], a:1,
+        e:'Sudden Pressure Relay (รหัส 63) และ Buchholz Relay ใช้ตรวจจับแรงดันก๊าซหรือน้ำมันที่เพิ่มขึ้นฉับพลันเมื่อเกิดอาร์กภายในหม้อแปลงกำลังแบบฉนวนน้ำมัน' },
+      { n:29, ch:'84', q:'รีเลย์ Number 46 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Negative Sequence Current Relay','Negative Sequence Voltage Relay','Zero Sequence Current Relay','Zero Sequence Voltage Relay'], a:0,
+        e:'ANSI 46 คือ Reverse-Phase or Phase-Balance Current Relay ซึ่งตรวจจับกระแสลำดับลบ (Negative Sequence Current Relay)' },
+      { n:30, ch:'84', q:'รีเลย์ Number 47 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Negative Sequence Current Relay','Negative Sequence Voltage Relay','Zero Sequence Current Relay','Zero Sequence Voltage Relay'], a:1,
+        e:'ANSI 47 คือ Phase-Sequence or Phase-Balance Voltage Relay ซึ่งตรวจจับแรงดันลำดับลบ (Negative Sequence Voltage Relay) — จำง่ายๆ 46=Current, 47=Voltage' },
+      { n:31, ch:'84', q:'รีเลย์ Number 81U ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Under Frequency Relay','Over Frequency Relay','Differential Relay','Regulating Relay'], a:0,
+        e:'ANSI 81 คือ Frequency Relay เมื่อต่อท้ายด้วย U (Under) หมายถึง Under Frequency Relay (81O คือ Over Frequency)' },
+      { n:32, ch:'84', q:'รีเลย์ Number 40 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Frequency Relay','Regulating Relay','Lockout Relay','Loss of Field Relay'], a:3,
+        e:'ANSI 40 คือ Field Relay / Loss of Field (Loss of Excitation) Relay ใช้ป้องกันเครื่องกำเนิดไฟฟ้าซิงโครนัสเมื่อสูญเสียกระแสกระตุ้นสนามแม่เหล็ก' },
+      { n:33, ch:'84', q:'รีเลย์ Number 27 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Under Frequency Relay','Over Frequency Relay','Under Voltage Relay','Over Voltage Relay'], a:2,
+        e:'ANSI 27 คือ Undervoltage Relay (รีเลย์แรงดันต่ำ)' },
+      { n:34, ch:'84', q:'รีเลย์ Number 59 ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Under Frequency Relay','Over Frequency Relay','Under Voltage Relay','Over Voltage Relay'], a:3,
+        e:'ANSI 59 คือ Overvoltage Relay (รีเลย์แรงดันเกิน)' },
+      { n:35, ch:'84', q:'รีเลย์ Number 50N ตามมาตรฐาน ANSI Standard หมายถึง รีเลย์ชนิดใด',
+        o:['Instantaneous Over Current Relay','Time Delay Over Current Relay','Instantaneous Earth Fault Relay','Time Delay Earth Fault Relay'], a:2,
+        e:'50 คือ Instantaneous Overcurrent และตัวอักษร N (Neutral) หมายถึงการป้องกันความผิดพร่องลงดิน ดังนั้น 50N คือ Instantaneous Earth Fault Relay' },
+      { n:36, ch:'84', q:'รีเลย์ Number 51V ตามมาตรฐาน ANSI Standard หมายถึงรีเลย์ชนิดใด',
+        o:['Time Delay Over Current Relay','Time Delay Over Voltage Relay','Voltage Restraint Over Current Relay','Time Delay Earth Fault Relay'], a:2,
+        e:'51 คือ Time Overcurrent และ V คือ Voltage Restraint/Controlled ดังนั้น 51V คือ Voltage Restraint Overcurrent Relay (นิยมใช้ป้องกัน Generator)' },
+      { n:37, ch:'84', q:'รหัสอุปกรณ์ หมายเลข 52 ตามมาตรฐาน ANSI Standard หมายถึงอุปกรณ์ใด',
+        o:['Current Operated Circuit Breaker','Relay Operated Circuit Breaker','Thermally Operated Circuit Breaker','Voltage Operated Circuit Breaker'], a:1,
+        e:'ANSI 52 คือ AC Circuit Breaker ที่ควบคุมการสั่งเปิด/ปิดผ่านรีเลย์ (Relay Operated Circuit Breaker)' },
+      { n:38, ch:'84', q:'Static Relays หมายถึงรีเลย์แบบใด',
+        o:['Electromechanical Relays','Solid State Relays','Digital Relays','Numerical Relays'], a:1,
+        e:'Static Relays คือรีเลย์ที่ไม่มีชิ้นส่วนกลไกเคลื่อนที่ โดยสร้างจากวงจรอิเล็กทรอนิกส์สารกึ่งตัวนำ จึงเรียกว่า Solid State Relays' },
+      { n:39, ch:'84', q:'ภายในโครงสร้างของรีเลย์แบบ Microprocessor หรือ Digital Relays ที่ใช้งานในยุคปัจจุบันจะประกอบด้วย Isolation Transformers เพื่อใช้ทำหน้าที่อะไร',
+        o:['ใช้กรองสัญญาณรบกวนก่อนเข้ารีเลย์','ใช้แยกวงจรและแปลงลดสัญญาณก่อนเข้ารีเลย์','ใช้จ่ายไฟเลี้ยงวงจรอิเล็กทรอนิกส์ภายในตัวรีเลย์','ใช้ส่งสัญญาณข้อมูลภายในตัวรีเลย์'], a:1,
+        e:'Isolation Transformer (หรือ Auxiliary CT/VT ภายในรีเลย์) ทำหน้าที่แยกวงจรไฟฟ้ากำลังออกจากวงจรอิเล็กทรอนิกส์เพื่อความปลอดภัย (Galvanic Isolation) และลดระดับสัญญาณให้เหมาะสมกับวงจรดิจิทัล' },
+      { n:40, ch:'84', q:'รหัสอุปกรณ์ หมายเลข 52-a ตามมาตรฐาน ANSI Standard หมายถึงอุปกรณ์ชนิดใด',
+        o:['Auxiliary Contact แบบปกติเปิด (Normally Open)','Auxiliary Contact แบบปกติปิด (Normally Close)','Auxiliary Relay แบบปกติเปิด (Normally Open)','Auxiliary Relay แบบปกติปิด (Normally Close)'], a:0,
+        e:'52-a คือหน้าสัมผัสช่วย (Auxiliary Contact) ของ Circuit Breaker ที่มีสถานะเหมือนตัวเบรกเกอร์หลัก คือ Normally Open (เปิดเมื่อ CB เปิด, ปิดเมื่อ CB ปิด)' },
+      { n:41, ch:'84', q:'รหัสอุปกรณ์ หมายเลข 52-b ตามมาตรฐาน ANSI Standard หมายถึงอุปกรณ์ชนิดใด',
+        o:['Auxiliary Contact แบบปกติเปิด (Normally Open)','Auxiliary Contact แบบปกติปิด (Normally Close)','Auxiliary Relay แบบปกติเปิด (Normally Open)','Auxiliary Relay แบบปกติปิด (Normally Close)'], a:1,
+        e:'52-b คือหน้าสัมผัสช่วย (Auxiliary Contact) ของ Circuit Breaker ที่มีสถานะตรงข้ามกับตัวเบรกเกอร์หลัก คือ Normally Close (ปิดเมื่อ CB เปิด, เปิดเมื่อ CB ปิด)' },
+      { n:42, ch:'84', q:'Under-Voltage Relay จะทำงาน เมื่อแรงดันต่ำกว่าค่าที่ตั้งไว้ โดยที่',
+        o:['รีเลย์จะต่อ Contact ชนิด "a" ถึงกัน','รีเลย์จะต่อ Contact ชนิด "b" ถึงกัน','รีเลย์จะแยก Contact ชนิด "a" ออกจากกัน','รีเลย์จะแยก Contact ชนิด "b" ออกจากกัน'], a:1,
+        e:'ในสภาวะปกติมีแรงดันเลี้ยงคอยล์รีเลย์อยู่ หน้าสัมผัสแบบ "b" (Normally Close เมื่อไม่มีไฟเลี้ยง) จะเปิดออก แต่เมื่อแรงดันตกต่ำกว่าค่าตั้ง คอยล์จะปล่อยหน้าสัมผัสทำให้ Contact "b" กลับมาต่อถึงกันเพื่อสั่งทริป' },
+      { n:43, ch:'84', q:'ข้อใดที่ไม่ใช่ความแตกต่างระหว่าง Instantaneous Relay กับ Inverse Time Relay',
+        o:['Instantaneous Relay มีโครงสร้างแบบ Hinged Armature แต่ของ Inverse Time Relay เป็นแบบ Induction Type','Instantaneous Relay มีโครงสร้างแบบ Armature Attractive แต่ของ Inverse Time Relay เป็นแบบ Induction Disc','Instantaneous Relay จะทำงานทันที เมื่อมีกระแส Fault ไหลผ่าน Coil เกินกว่าค่าที่ปรับตั้งไว้ แต่ Inverse Time Relay จะทำงานด้วยเวลาที่แปรผันตามปริมาณกระแส','Instantaneous Relay สร้างได้ง่ายกว่า Inverse Time Relay'], a:3,
+        e:'ข้อ 1-3 เป็นความแตกต่างเชิงโครงสร้างและหลักการทำงานที่แท้จริง ส่วน "สร้างได้ง่ายกว่า" ไม่ใช่หลักการเปรียบเทียบความแตกต่างเชิงคุณสมบัติการทำงานของรีเลย์' },
+      { n:44, ch:'84', q:'จากข้อความต่อไปนี้ ข้อใดกล่าวถูกต้อง\nA. Solid State Relay เป็นรีเลย์ที่ไม่มีส่วนที่เคลื่อนที่ได้\nB. Solid State Relay เป็นรีเลย์ที่ไม่ต้องใช้พลังงานไฟฟ้าจากภายนอก\nC. Microprocessor Relay เป็นรีเลย์ที่สามารถทำงานได้หลายหน้าที่ในตัวเดียว\nD. Microprocessor Relay เป็นรีเลย์ที่มีโครงสร้างวงจรภายในไม่ซับซ้อน',
+        o:['ข้อ A และ C','ข้อ A และ D','ข้อ B และ C','ข้อ B และ D'], a:0,
+        e:'A ถูก (Solid State ไม่มีชิ้นส่วนเคลื่อนที่), B ผิด (ต้องใช้ไฟเลี้ยง DC Auxiliary Supply), C ถูก (Multifunction ในตัวเดียว), D ผิด (โครงสร้างภายในซับซ้อนมาก มีทั้ง ADC, MUX, CPU, Memory)' },
+      { n:45, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'i_dir',
+        o:['Instantaneous Overcurrent Relay','Differential Relay','Definite Time Earth Fault Overcurrent Relay','Directional Overcurrent Relay'], a:3,
+        e:'I > คือกระแสเกิน และลูกศรด้านบนแสดงทิศทาง ดังนั้นสัญลักษณ์นี้คือ Directional Overcurrent Relay' },
+      { n:46, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'z_lt',
+        o:['Distance Relay','Underspeed Relay','Underpower Relay','Phase Angle Relay'], a:0,
+        e:'Z < หมายถึงทำงานเมื่อค่าอิมพีแดนซ์ (Z) ต่ำกว่าค่าที่ปรับตั้ง ซึ่งเป็นหลักการของ Distance Relay (21)' },
+      { n:47, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'theta_gt',
+        o:['Overspeed Relay','Power Factor Relay','Overtemperature Relay','Phase Angle Relay'], a:2,
+        e:'สัญลักษณ์ θ > (ธีตา มากกว่า) ในมาตรฐาน IEC ใช้แทนอุณหภูมิเกิน หรือ Overtemperature Relay' },
+      { n:48, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงอุปกรณ์ใด', svg:'thermal',
+        o:['Directional Relay','Switch','Circuit Breaker','Thermal Relay'], a:3,
+        e:'สัญลักษณ์เส้นหักมุมสี่เหลี่ยม (Bimetal/Thermal element) ตามมาตรฐาน IEC 60617 หมายถึง Thermal Relay' },
+      { n:49, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'p_dir',
+        o:['Phase Angle Relay','Directional Overpower Relay','Power Factor Relay','Reverse-Phase Relay'], a:1,
+        e:'P > คือกำลังไฟฟ้าเกิน และลูกศรด้านบนระบุทิศทาง จึงหมายถึง Directional Overpower Relay (32)' },
+      { n:50, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'f_gt',
+        o:['Overspeed Relay','Underspeed Relay','Overfrequency Relay','Phase Angle Relay'], a:2,
+        e:'f > หมายถึงความถี่สูงเกินค่าปรับตั้ง หรือ Overfrequency Relay (81O)' },
+      { n:51, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'u_lt',
+        o:['Underspeed relay','Underfrequency relay','Underpower relay','Undervoltage relay'], a:3,
+        e:'มาตรฐาน IEC ใช้อักษร U แทนแรงดันไฟฟ้า ดังนั้น U < จึงหมายถึง Undervoltage Relay (27)' },
+      { n:52, ch:'84', q:'ตามมาตรฐาน IEC 60617 (IEC Relay Symbols) สัญลักษณ์ของรีเลย์ดังรูป หมายถึงรีเลย์ใด', svg:'i2_gt',
+        o:['Directional Overcurrent Relay','Definite Time Overcurrent Relay','Negative Sequence Relay','Inverse Time Overcurrent Relay'], a:2,
+        e:'I₂ แทนกระแสลำดับลบ (Negative Sequence Current) ดังนั้น I₂ > คือ Negative Sequence Relay (46)' },
+      { n:53, ch:'84', q:'รีเลย์ใดต่อไปนี้ ใช้ค่า Impedance เป็นปริมาณ Pick up เพื่อให้รีเลย์ทำงาน',
+        o:['รีเลย์ Number 67','รีเลย์ Number 87','รีเลย์ Number 27','รีเลย์ Number 21'], a:3,
+        e:'รีเลย์หมายเลข 21 คือ Distance Relay ซึ่งทำงานโดยตรวจวัดค่าอิมพีแดนซ์ (Z = V/I)' },
+      { n:54, ch:'84', q:'รีเลย์ใดต่อไปนี้ อาศัยกระแสกระตุ้นที่ต่อมาจาก CT เพียงอย่างเดียว เป็นปริมาณ Pick up เพื่อให้รีเลย์ทำงาน',
+        o:['รีเลย์ Number 50','รีเลย์ Number 67','รีเลย์ Number 27','รีเลย์ Number 21'], a:0,
+        e:'รีเลย์ 50 (Instantaneous Overcurrent) ใช้เฉพาะกระแสจาก CT ส่วน 67 และ 21 ต้องใช้ทั้ง CT+VT และ 27 ใช้เฉพาะ VT' },
+      { n:55, ch:'84', q:'กลไกการทำงานของ Digital Relays จะขึ้นอยู่กับอะไรเป็นสำคัญ',
+        o:['ขึ้นอยู่กับสัญญาณข้อมูลที่ได้รับจาก ADC','ขึ้นอยู่กับคำสั่งจาก Software ที่ใช้','ขึ้นอยู่กับหน่วยความจำ','ขึ้นอยู่กับส่วนป้อนข้อมูลและแสดงผล'], a:1,
+        e:'หัวใจของ Digital Relay คืออัลกอริทึมและคำสั่งจาก Software (Firmware) ที่ประมวลผลบน Microprocessor เพื่อตัดสินใจสั่งทริป' },
+      { n:56, ch:'84', q:'รีเลย์ใดต่อไปนี้ที่มีคุณสมบัติแบบ Adjustable Logic Elements',
+        o:['รีเลย์แบบอาศัยการเหนี่ยวนำแม่เหล็กไฟฟ้า','รีเลย์แบบอาศัยแรงดูดแม่เหล็กไฟฟ้า','Plunger Relays','Static Relays'], a:3,
+        e:'Static Relays ใช้วงจรลอจิกอิเล็กทรอนิกส์ที่สามารถปรับเงื่อนไขลอจิกได้ (Adjustable Logic Elements) ต่างจากรีเลย์กลไกทั้ง 3 ข้อแรก' },
+      { n:57, ch:'84', q:'Over Load Relay แบบใช้แผ่นโลหะคู่ (Bimetal) มีหลักการทำงานอย่างไร',
+        o:['ใช้หลักการของโลหะต่างชนิดกัน เมื่อได้รับความร้อนพร้อมกันมีอัตราการขยายตัวไม่เท่ากัน','ใช้หลักการสนามแม่เหล็กดูดหน้าคอนแทค โดยผ่านแผ่นโลหะ','ใช้หลักการของโลหะต่างชนิดกัน เมื่อได้รับความร้อนไม่พร้อมกันมีอัตราการหดตัวไม่เท่ากัน','ใช้หลักการสนามแม่เหล็กไฟฟ้าเหนี่ยวนำแผ่นโลหะ เพื่อเปิด – ปิด หน้าคอนแทค'], a:0,
+        e:'แผ่น Bimetal ทำจากโลหะ 2 ชนิดที่มีสัมประสิทธิ์การขยายตัวต่างกันประกบติดกัน เมื่อกระแสเกินทำให้ร้อนขึ้น แผ่นโลหะจะโก่งงอไปดันกลไกปลดวงจร' },
+      { n:58, ch:'84', q:'หลักการ Pilot Relaying นิยมใช้ป้องกันอุปกรณ์ใดในระบบไฟฟ้ากำลัง',
+        o:['ใช้ป้องกันเครื่องกำเนิดไฟฟ้า','ใช้ป้องกันหม้อแปลงไฟฟ้า','ใช้ป้องกันสายส่งกำลังไฟฟ้า','ใช้ป้องกันมอเตอร์ไฟฟ้า'], a:2,
+        e:'Pilot Relaying เป็นระบบสื่อสารแลกเปลี่ยนข้อมูลระหว่างรีเลย์ปลายทางทั้ง 2 ด้าน (เช่น ผ่าน Fiber Optic หรือ Power Line Carrier) เพื่อป้องกันสายส่งระยะทางไกลได้รวดเร็ว 100% ตลอดความยาวสาย' },
+      { n:59, ch:'84', q:'ภายในโครงสร้างของรีเลย์แบบ Microprocessor หรือ Digital Relays ที่ใช้งานในยุคปัจจุบันจำเป็นต้องมี Multiplexer (MUX) เพื่อใช้ทำหน้าที่อะไร',
+        o:['ใช้กรองสัญญาณรบกวนก่อนเข้าอุปกรณ์ ADC','ใช้เลือกและเรียงลำดับของสัญญาณก่อนเข้าอุปกรณ์ ADC','ใช้ขยายขนาดสัญญาณก่อนเข้าอุปกรณ์ ADC','ใช้เป็นตัวสร้างสัญญาณนาฬิกาเทียบภายในรีเลย์'], a:1,
+        e:'Multiplexer (MUX) ทำหน้าที่สลับเลือกและเรียงลำดับสัญญาณแอนะล็อกหลายช่อง (เช่น Va, Vb, Vc, Ia, Ib, Ic) ส่งเข้าสู่ตัวแปลงสัญญาณ ADC ทีละช่องอย่างรวดเร็ว' },
+      { n:60, ch:'84', q:'จากข้อความต่อไปนี้ ข้อใดกล่าวถูกต้อง\nA) 59-Overvoltage Relay และ 27-Undervoltage Relay ใช้ป้องกันแรงดันในระบบไฟฟ้ามีความผิดปกติ\nB) 25-Synchronism Relay ใช้ตรวจสอบความถี่ และมุมเฟสของแรงดันไฟฟ้าใน 2 วงจรที่จะทำการต่อขนานกัน\nC) 59-Overvoltage Relay และ 81-Undervoltage Relay ใช้ป้องกันความถี่ในระบบไฟฟ้าผิดปกติ\nD) 21-Distance Relay และ 87-Differential Relay ใช้ป้องกันอุปกรณ์หม้อแปลงในระบบไฟฟ้า',
+        o:['ข้อ A และ B','ข้อ A และ C','ข้อ B และ C','ข้อ C และ D'], a:0,
+        e:'A ถูก (59/27 ป้องกันแรงดัน), B ถูก (25 ตรวจสอบซิงโครไนซ์), C ผิด (59 คือแรงดันเกิน และ 81 คือ Frequency ไม่ใช่ Undervoltage), D ผิด (21 ใช้ป้องกันสายส่งเป็นหลัก)' },
+      { n:61, ch:'84', q:'รหัสและชื่ออุปกรณ์ในข้อใดต่อไปนี้ ถูกต้องทั้งหมด',
+        o:['49-Frequency Relay, 50-Instantaneous Overcurrent Relay, 67-Undervoltage Relay','21-Distance Relay, 50-Instantaneous Overcurrent Relay, 51-Time Overcurrent Relay','40-Loss of Excitation Relay, 59-Overvoltage Relay, 78-Differential Relay','50-Time Overcurrent Relay, 51-Instantaneous Overcurrent Relay, 87-Differential Relay'], a:1,
+        e:'ข้อ 2 ถูกต้องทั้งหมด (21=Distance, 50=Inst. OC, 51=Time OC) ส่วนข้อ 1 ผิดที่ 49/67, ข้อ 3 ผิดที่ 78 (Out-of-step), ข้อ 4 สลับ 50 กับ 51' },
+      { n:62, ch:'84', q:'รหัสและชื่ออุปกรณ์ในข้อใดต่อไปนี้ ถูกต้องทั้งหมด',
+        o:['27-Overvoltage Relay, 51-Time Overcurrent Relay, 59-Undervoltage Relay','27-Overvoltage Relay, 51-Undervoltage Relay, 59-Time Overcurrent Relay','27-Undervoltage Relay, 51-Time Overcurrent Relay, 59-Overvoltage Relay','27-Undervoltage Relay, 51-Overvoltage Relay, 59-Time Overcurrent Relay'], a:2,
+        e:'27 = Undervoltage Relay, 51 = Time Overcurrent Relay และ 59 = Overvoltage Relay' },
+      { n:63, ch:'84', q:'รหัสและชื่ออุปกรณ์ในข้อใดต่อไปนี้ ไม่ถูกต้อง',
+        o:['21-Distance Relay, 40-Loss of Excitation Relay, 59-Overvoltage Relay','32-Power Direction Relay, 60V-Voltage Balance Relay, 87-Differential Relay','27-Undervoltage Relay, 37-Undercurrent Relay, 78-Out of Step relay','49-Frequency Relay, 50-Instantaneous Overcurrent Relay, 51-Time Overcurrent Relay'], a:3,
+        e:'ข้อ 4 ไม่ถูกต้อง เพราะรหัส 49 คือ Thermal Relay ส่วน Frequency Relay คือรหัส 81' },
+      { n:64, ch:'84', q:'รีเลย์กลุ่มใดต่อไปนี้ อาศัยสัญญาณกระตุ้นที่ต่อมาจาก VT เพียงอย่างเดียว เพื่อให้รีเลย์ทำงาน',
+        o:['รีเลย์ Number 50 และ รีเลย์ Number 87','รีเลย์ Number 51 และ รีเลย์ Number 67','รีเลย์ Number 25 และ รีเลย์ Number 27','รีเลย์ Number 81 และ รีเลย์ Number 21'], a:2,
+        e:'รีเลย์ 25 (Synchronism Check) และ 27 (Undervoltage) ใช้สัญญาณแรงดันจาก VT เพียงอย่างเดียว ส่วน 50/51/87 ใช้ CT และ 67/21 ใช้ทั้ง CT และ VT' },
+      { n:65, ch:'84', q:'รีเลย์กลุ่มใดต่อไปนี้ ใช้งานร่วมกับ CT เพียงอย่างเดียว',
+        o:['รีเลย์ Number 50 และ รีเลย์ Number 87','รีเลย์ Number 21 และ รีเลย์ Number 67N','รีเลย์ Number 25 และ รีเลย์ Number 27','รีเลย์ Number 51 และ รีเลย์ Number 59'], a:0,
+        e:'รีเลย์ 50 (Instantaneous Overcurrent) และ 87 (Current Differential) ใช้เฉพาะสัญญาณกระแสจาก CT เท่านั้น' },
+
+      // ==================== บทที่ 85 (ข้อ 66–119) ====================
+      { n:66, ch:'85', q:'ข้อใดต่อไปนี้กล่าวถึงหลักการป้องกันกระแสเกินที่ไม่ถูกต้อง',
+        o:['รีเลย์กระแสเกินเป็นรีเลย์ที่ใช้มากที่สุดในการป้องกัน Phase Faults และ Earth Faults','ปริมาณที่ใช้ตรวจจับ Fault ที่เกิดขึ้นในระบบอาจใช้เป็นค่ากระแส, เวลา หรือทั้งกระแสและเวลา ร่วมกัน','ปริมาณที่ใช้ตรวจจับ Fault ที่เกิดขึ้นในระบบอาจใช้เป็นค่ากระแส, แรงดัน หรือ เวลา ก็ได้','การป้องกันกระแสลัดวงจร (Short Circuit) จะต้องตั้งค่าให้รีเลย์ตัวที่อยู่ใกล้ Fault มากที่สุดทำงานก่อนเสมอ'], a:2,
+        e:'หลักการป้องกันกระแสเกิน (Overcurrent Protection) อาศัยปริมาณกระแส (Current), เวลา (Time) หรือทั้งกระแสและเวลาร่วมกัน ไม่ได้ใช้ "แรงดัน" เป็นปริมาณตรวจจับหลัก' },
+      { n:67, ch:'85', q:'ค่าเวลา Grading Margin ที่เหมาะสมที่สุด สำหรับรีเลย์ควรมีค่าอยู่ในช่วงใด',
+        o:['0.1 - 1.0 วินาที','0.25 - 0.4 วินาที','1.0 - 3.0 วินาที','2.0 - 5.0 วินาที'], a:1,
+        e:'ค่าเวลาเผื่อประสานงาน (Grading Margin) ที่เหมาะสมทั่วไปในการทำ Coordination ระหว่างรีเลย์ตัวหลักกับตัวสำรองอยู่ที่ประมาณ 0.25 – 0.4 วินาที' },
+      { n:68, ch:'85', q:'การทำ Discrimination ของรีเลย์ในระบบป้องกันกระแสเกิน สามารถทำได้กี่วิธี อะไรบ้าง',
+        o:['2 วิธี คือ โดยใช้กระแส และ เวลา','2 วิธี คือ โดยใช้กระแส และ มุมเฟส','3 วิธี คือ โดยใช้กระแส, เวลา และ ใช้ทั้งกระแสร่วมกับเวลา','3 วิธี คือ โดยใช้กระแส, เวลา และ มุมเฟส'], a:2,
+        e:'การทำ Discrimination ในระบบป้องกันกระแสเกินมี 3 วิธีหลัก คือ 1) โดยใช้กระแส (Current) 2) โดยใช้เวลา (Time) และ 3) โดยใช้ทั้งกระแสร่วมกับเวลา (Time-Current / IDMT)' },
+      { n:69, ch:'85', q:'ลักษณะสมบัติของรีเลย์กระแสเกินแบบ Definite Time Overcurrent Relay คือข้อใด',
+        o:['รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเร็วที่สุดเกือบเป็นแบบทันทีทันใด','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานแบบคงที่ตามค่าที่ออกแบบไว้','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเป็นปฏิภาคผกผันกับปริมาณกระแสผิดพร่อง','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเป็นแบบแปรผันตามปริมาณกระแสผิดพร่อง'], a:1,
+        e:'Definite Time คือเมื่อกระแสเกินค่าตั้ง รีเลย์จะหน่วงเวลาทำงานคงที่ (Definite Time) ตามเวลาที่ปรับตั้งไว้ไม่ว่ากระแสจะมากแค่ไหน' },
+      { n:70, ch:'85', q:'ลักษณะสมบัติของรีเลย์กระแสเกินแบบ Definite Current Overcurrent Relay คือข้อใด',
+        o:['รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเท่ากับหรือเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเป็นปฏิภาคผกผันกับปริมาณกระแสผิดพร่อง','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเท่ากับหรือเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเป็นแบบแปรผันตามปริมาณกระแสผิดพร่อง','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเท่ากับหรือเกินกว่าค่ากระแสที่ปรับตั้งไว้ โดยรีเลย์จะทำงานทันทีไม่ขึ้นอยู่กับค่ากระแส','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเท่ากับหรือเกินกว่าค่ากระแสที่ปรับตั้งไว้ โดยรีเลย์จะทำงานแบบมีเวลาหน่วงคงที่ตามค่าที่ปรับตั้งไว้'], a:2,
+        e:'Definite Current (หรือ Instantaneous Overcurrent) จะทำงานทันทีเมื่อกระแสสูงถึงหรือเกินกว่าค่าที่ปรับตั้งไว้ โดยไม่มีการหน่วงเวลาตามขนาดกระแส' },
+      { n:71, ch:'85', q:'ลักษณะสมบัติของรีเลย์กระแสเกินแบบ Inverse Time Overcurrent Relay คือข้อใด',
+        o:['รีเลย์จะทำงาน เมื่อตรวจพบว่าอิมพีแดนซ์ที่ตรวจวัดได้มีค่าน้อยกว่าค่าที่ปรับตั้งไว้ โดยรีเลย์จะทำงานทันทีในช่วงเริ่มต้น และยิ่งทำงานเร็วขึ้นถ้าอิมพีแดนซ์มีค่าน้อย','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ โดยรีเลย์จะทำงานทันทีในช่วงเริ่มต้น และยิ่งทำงานเร็วขึ้นถ้ากระแสมีค่าน้อย','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเป็นแบบแปรผันตามปริมาณกระแสผิดพร่อง','รีเลย์จะทำงาน เมื่อตรวจพบว่ากระแส Fault มีค่าเกินกว่าค่ากระแสที่ปรับตั้งไว้ และมีเวลาทำงานเป็นปฏิภาคผกผันกับปริมาณกระแสผิดพร่อง'], a:3,
+        e:'Inverse Time หมายถึงเวลาในการทำงานจะแปรผกผันกับขนาดกระแส Fault กล่าวคือยิ่งกระแสลัดวงจรสูง รีเลย์จะยิ่งตัดวงจรได้เร็วขึ้น' },
+      { n:72, ch:'85', q:'รีเลย์กระแสเกินแบบไม่มีทิศทาง (Non-directional Overcurrent Relay) ใช้วิธีใดในการตรวจจับ Faults',
+        o:['การตรวจวัดระดับ','การเปรียบเทียบมุมเฟส','การเปรียบเทียบความแตกต่างของกระแส','การตรวจจับฮาร์มอนิกส์'], a:0,
+        e:'Non-directional Overcurrent Relay ตรวจจับเฉพาะระดับกระแส (Level Detection) เมื่อสูงเกินค่าตั้งก็จะทำงานโดยไม่สนใจทิศทางการไหล' },
+      { n:73, ch:'85', q:'Grading Margin ขึ้นอยู่กับแฟกเตอร์ใดต่อไปนี้',
+        o:['เวลา Overshoot ของรีเลย์','ค่าความผิดพลาดของอุปกรณ์','เวลาในการตัดวงจรของ Circuit Breaker','ถูกทุกข้อ'], a:3,
+        e:'Grading Margin = เวลาตัดวงจรของ CB + Relay Overshoot Time + ค่าความคลาดเคลื่อนของ CT และรีเลย์ (Error/Safety Margin) จึงขึ้นอยู่กับทุกข้อ' },
+      { n:74, ch:'85', q:'ข้อใดไม่ใช่ปัจจัยสำคัญที่ใช้ในการกำหนดค่าเวลา Grading Margin สำหรับการจัดลำดับเวลาการทำงานของรีเลย์กระแสเกิน',
+        o:['เวลาในการตัดวงจรของ Circuit Breaker','เวลาการทำงานเกินเลย (Overshoot Time) ของรีเลย์','ค่าเวลาเผื่อ (Allowance) สำหรับความผิดพลาด','ช่วงเวลาคงอยู่ของกระแสลัดวงจร'], a:3,
+        e:'Grading Margin คำนวณจากเวลาตัดวงจร CB, Overshoot Time และ Error/Safety Allowance ไม่ได้กำหนดจากช่วงเวลาคงอยู่ของกระแสลัดวงจร' },
+      { n:75, ch:'85', q:'ความหมายของ "กระแสเกิน (Overcurrent)" ในการป้องกันระบบไฟฟ้ากำลัง มีกี่ลักษณะ อะไรบ้าง',
+        o:['มี 2 ลักษณะ คือ Short Circuits กับ Inrush Current','มี 2 ลักษณะ คือ Short Circuits กับ Interrupting Current','มี 2 ลักษณะ คือ Short Circuits กับ Over Load','มี 3 ลักษณะ คือ Short Circuits, Over Load และ Transient'], a:2,
+        e:'กระแสเกิน (Overcurrent) แบ่งออกเป็น 2 ลักษณะหลัก คือ 1) กระแสโหลดเกิน (Overload) และ 2) กระแสลัดวงจร (Short Circuit)' },
+      { n:76, ch:'85', q:'สัญลักษณ์ของ "Instantaneous Overcurrent Relay" ตามมาตรฐาน IEC (IEC Symbols) คือข้อใด',
+        o:[{svg:'i_gt'},{svg:'i_dt'},{svg:'i_inv'},{svg:'i_dir'}], a:0,
+        e:'Instantaneous Overcurrent Relay (50) ใช้สัญลักษณ์ I > เพียงอย่างเดียว ไม่มีขีดหน่วงเวลา (ข้อ 2 คือ Definite Time, ข้อ 3 คือ Inverse Time, ข้อ 4 คือ Directional)' },
+      { n:77, ch:'85', q:'สัญลักษณ์ของ "Inverse Time Overcurrent Relay" ตามมาตรฐาน IEC (IEC Symbols) คือข้อใด',
+        o:[{svg:'i2_gt'},{svg:'ie_inv'},{svg:'i_inv'},{svg:'i_dir'}], a:2,
+        e:'สัญลักษณ์ข้อ 3 มี I > พร้อมเส้นกราฟโค้งผกผันด้านล่าง แสดงถึง Inverse Time Overcurrent Relay (ข้อ 2 มีสัญลักษณ์กราวด์จึงเป็น Earth Fault)' },
+      { n:78, ch:'85', q:'สัญลักษณ์ของ "Inverse Time Earth Fault Overcurrent Relay" ตามมาตรฐาน IEC (IEC Symbols) คือข้อใด',
+        o:[{svg:'ie_dt'},{svg:'ie_inv'},{svg:'i_inv'},{svg:'ie_dir'}], a:1,
+        e:'สัญลักษณ์ข้อ 2 มี I พร้อมสัญลักษณ์กราวด์ (Earth Fault) และมีเส้นโค้งผกผัน (Inverse Time) ด้านล่าง (ข้อ 1 เป็น Definite Time, ข้อ 4 เป็น Directional)' },
+      { n:79, ch:'85', q:'สัญลักษณ์ของ "Phase-Directional Overcurrent Relay" ตามมาตรฐาน IEC (IEC Symbols) คือข้อใด',
+        o:[{svg:'ie_dt'},{svg:'i_dir'},{svg:'i_inv'},{svg:'ie_dir'}], a:1,
+        e:'สัญลักษณ์ข้อ 2 มีลูกศรบอกทิศทางด้านบนและ I > (สำหรับเฟส ไม่มีสัญลักษณ์กราวด์) คือ Phase-Directional Overcurrent Relay (67)' },
+      { n:80, ch:'85', q:'สัญลักษณ์ของ "Ground-Directional Overcurrent Relay" ตามมาตรฐาน IEC (IEC Symbols) คือข้อใด',
+        o:[{svg:'ie_dt'},{svg:'i2_gt'},{svg:'ie_inv'},{svg:'ie_dir'}], a:3,
+        e:'สัญลักษณ์ข้อ 4 มีลูกศรบอกทิศทางด้านบนและ I กราวด์ > ด้านล่าง จึงเป็น Ground-Directional Overcurrent Relay (67N)' },
+      { n:81, ch:'85', q:'ระบบไฟฟ้าแห่งหนึ่งมีขนาดกระแสลัดวงจรสูงสุดเป็น 8,000 A ใช้รีเลย์กระแสเกินในการป้องกัน โดยต่อผ่านหม้อแปลงทดกระแส (CT) ที่มีอัตราการทดกระแส 500/5 A ให้คำนวณหาค่า Plug Setting Multiplier (PSM) จะมีค่าเท่าใด เมื่อปรับตั้งกระแสไว้ที่ 150%',
+        o:['6.0','8.76','9.56','10.67'], a:3,
+        e:'กระแส Pickup ด้านปฐมภูมิ Is = 500 × 1.50 = 750 A (หรือด้านทุติยภูมิ I_fault,sec = 8000×(5/500) = 80 A, Is,sec = 5×1.5 = 7.5 A) ดังนั้น PSM = 8,000 / 750 = 80 / 7.5 = 10.67' },
+      { n:82, ch:'85', q:'เงื่อนไขการทำงานของ Directional Overcurrent Relay คือข้อใด',
+        o:['เมื่อกระแสที่รีเลย์มองเห็น มากกว่าหรือเท่ากับค่ากระแสปรับตั้ง รีเลย์จะทำงาน','เมื่อกระแสที่รีเลย์มองเห็น มากกว่าหรือเท่ากับค่ากระแสปรับตั้ง และมีทิศทางถูกต้อง รีเลย์จะทำงาน','เมื่อกระแสที่รีเลย์มองเห็น มากกว่าหรือเท่ากับค่ากระแสปรับตั้ง และมีทิศทางตรงกันข้าม รีเลย์จะทำงาน','เมื่อกระแสที่รีเลย์มองเห็น น้อยกว่าหรือเท่ากับค่ากระแสปรับตั้ง และมีทิศทางถูกต้อง รีเลย์จะทำงาน'], a:1,
+        e:'Directional Overcurrent Relay ต้องครบ 2 เงื่อนไขพร้อมกัน คือ (1) ขนาดกระแส ≥ ค่า Pickup และ (2) ทิศทางการไหลของกระแสอยู่ในทิศทางที่กำหนดให้ทริป (Forward)' },
+      { n:83, ch:'85', q:'Phase Directional Overcurrent Relay และ Ground Directional Overcurrent Relay ตามมาตรฐาน IEEE C37.2 (ANSI Device Numbers) หมายถึงรีเลย์เบอร์ใด ตามลำดับ',
+        o:['67 และ 67N','51 และ 51N','50 และ 50N','32 และ 32N'], a:0,
+        e:'67 คือ Phase Directional Overcurrent Relay และ 67N คือ Ground Directional Overcurrent Relay (ส่วน 50/51 เป็นแบบไม่มีทิศทาง, 32 คือ Directional Power)' },
+      { n:84, ch:'85', q:'Phase Directional Overcurrent Relay แบบ Electromechanical สามารถต่อใช้งานแบบใดได้บ้าง',
+        o:['30 degree Connection','60 degree Connection','90 degree Connection','ถูกทุกข้อ'], a:3,
+        e:'การต่อ Phase Directional Overcurrent Relay เพื่อสร้างมุม Polarizing สามารถต่อได้ทั้งแบบ 30°, 60° และ 90° Connection (โดยแบบ 90° นิยมใช้มากที่สุด)' },
+      { n:85, ch:'85', q:'Directional Overcurrent Relay สามารถใช้ปริมาณใดเป็น Polarizing Quantity ได้บ้าง',
+        o:['ใช้แรงดันไฟฟ้า','ใช้กระแสไฟฟ้า','ใช้ได้ทั้งแรงดัน หรือ กระแส ไฟฟ้า แล้วแต่กรณีของการป้องกัน','ใช้ความถี่ทางไฟฟ้า'], a:2,
+        e:'Phase Directional ใช้แรงดันไฟฟ้าเป็น Polarizing ส่วน Ground Directional สามารถใช้ได้ทั้งแรงดัน (Residual Voltage) หรือกระแส (Neutral CT Current) หรือทั้งคู่ (Dual Polarizing)' },
+      { n:86, ch:'85', q:'Directional Overcurrent Relay ใช้ปริมาณใดเป็น Operating Quantity',
+        o:['ใช้แรงดันไฟฟ้า','ใช้กระแสไฟฟ้า','ใช้ได้ทั้งแรงดัน และ กระแส ไฟฟ้า แล้วแต่กรณีของการป้องกัน','ใช้ความถี่ทางไฟฟ้า'], a:1,
+        e:'เนื่องจากเป็นรีเลย์กระแสเกิน (Overcurrent) ปริมาณหลักที่ใช้ขับเคลื่อนให้ทำงาน (Operating Quantity) คือ กระแสไฟฟ้า' },
+      { n:87, ch:'85', q:'Phase Directional Overcurrent Relay (67) สำหรับการป้องกัน Phase Faults ต้องใช้ปริมาณใดเป็น Polarizing Quantity',
+        o:['ใช้แรงดันไฟฟ้าได้อย่างเดียว','ใช้กระแสไฟฟ้าได้อย่างเดียว','ใช้ได้ทั้งแรงดัน และ กระแส ไฟฟ้า แล้วแต่กรณีของการป้องกัน','ใช้ความถี่ทางไฟฟ้าได้อย่างเดียว'], a:0,
+        e:'สำหรับ Phase Fault (67) จะใช้แรงดันไฟฟ้าระหว่างเฟส (Line-to-Line Voltage เช่น Vbc สำหรับเฟส A) เป็น Polarizing Quantity เท่านั้น' },
+      { n:88, ch:'85', q:'Polarizing Quantity ของรีเลย์กระแสเกินแบบรู้ทิศทาง (Directional Overcurrent Relays) หมายถึงข้อใด',
+        o:['เป็นปริมาณอ้างอิงสำหรับใช้เปรียบเทียบขนาดและทิศทางของกระแสเกิน เพื่อให้รีเลย์ทำงาน','เป็นปริมาณอ้างอิงสำหรับใช้เปรียบเทียบขนาดของกระแสเกิน เพื่อให้รีเลย์ทำงาน','เป็นปริมาณอ้างอิงสำหรับใช้เปรียบเทียบทิศทางของกระแสเกิน เพื่อให้รีเลย์ทำงาน','เป็นปริมาณกระแสเปรียบเทียบกับค่ากระแสปรับตั้งเป็นเปอร์เซ็นต์ เพื่อให้รีเลย์ทำงาน'], a:2,
+        e:'Polarizing Quantity ทำหน้าที่เป็นเวกเตอร์อ้างอิง (Reference) เพื่อเปรียบเทียบมุมเฟสและระบุ "ทิศทาง" ของกระแสเกิน' },
+      { n:89, ch:'85', q:'Overcurrent Relay ต่อผ่านหม้อแปลงทดกระแส (CT) ที่มี Current Ratio เป็น 800/5 A ปรับตั้งให้ทำงานที่ 80% กระแสเริ่มทำงานของ Relay มีค่าเท่าใด',
+        o:['5 A','4 A','3 A','2.5 A'], a:1,
+        e:'กระแสพิกัดด้านทุติยภูมิของ CT = 5 A เมื่อปรับตั้ง 80% กระแสเริ่มทำงานของรีเลย์ (Pickup Current) = 5 × 0.80 = 4 A' },
+      { n:90, ch:'85', q:'Overcurrent Relay ต่อผ่านหม้อแปลงทดกระแส (CT) ที่มี Current Ratio เป็น 1000/1 A ปรับตั้งให้ทำงานที่ 125% กระแสเริ่มทำงานของ Relay มีค่าเท่าใด',
+        o:['2.0 A','1.5 A','1.25 A','1.0 A'], a:2,
+        e:'กระแสพิกัดด้านทุติยภูมิของ CT = 1 A เมื่อปรับตั้ง 125% กระแสเริ่มทำงานของรีเลย์ = 1 × 1.25 = 1.25 A' },
+      { n:91, ch:'85', q:'Overcurrent Relay ต่อผ่านหม้อแปลงทดกระแส (CT) ที่มี Current Ratio เป็น 1000/5 A ปรับตั้งให้ทำงานที่ 100% ถ้าเกิดกระแส Fault ขนาด 10,000 A จงหาค่า PSM จะเป็นเท่าใด',
+        o:['PSM = 5','PSM = 10','PSM = 15','PSM = 20'], a:1,
+        e:'กระแส Pickup ด้านปฐมภูมิ = 1,000 × 100% = 1,000 A ดังนั้น PSM = 10,000 / 1,000 = 10' },
+      { n:92, ch:'85', q:'ในระบบไฟฟ้าแบบ 3 เฟส 3 สาย การป้องกัน Earth Fault Protection ด้วยวิธี "Residual Connected" จะต้องใช้หม้อแปลงทดกระแส (CT) ทั้งหมดกี่ตัว',
+        o:['ใช้ CT เพียงตัวเดียว','ใช้ CT ทั้งหมด 2 ตัว','ใช้ CT ทั้งหมด 3 ตัว','ใช้ CT ทั้งหมด 4 ตัว'], a:2,
+        e:'การต่อแบบ Residual Connected ต้องใช้ CT ครบทั้ง 3 เฟส (3 ตัว) แล้วนำด้านทุติยภูมิมาต่อขนานรวมกันเพื่อให้ได้ผลรวมกระแส Ia + Ib + Ic = 3I0 ไหลเข้ารีเลย์ 51N' },
+      { n:93, ch:'85', q:'การป้องกัน Earth Fault Protection ของเครื่องกำเนิดไฟฟ้า 3 เฟส ที่มีการต่อลงดิน ด้วยวิธี Ground Return จะต้องใช้หม้อแปลงทดกระแส (CT) ทั้งหมดกี่ตัว',
+        o:['ใช้ CT ทั้งหมด 4 ตัว','ใช้ CT ทั้งหมด 3 ตัว','ใช้ CT ทั้งหมด 2 ตัว','ใช้ CT เพียงตัวเดียว'], a:3,
+        e:'วิธี Ground Return จะติดตั้ง CT เพียง 1 ตัวคล้องที่สายต่อลงดิน (Neutral-to-Ground) ของเครื่องกำเนิดไฟฟ้าเพื่อตรวจจับกระแส Fault ที่ไหลกลับลงดินโดยตรง' },
+      { n:94, ch:'85', q:'การป้องกันกระแสเกินแบบ High Setting Instantaneous Overcurrent ต้องใช้รีเลย์ Device Number ใด',
+        o:['50','51','32','67'], a:0,
+        e:'รีเลย์กระแสเกินแบบทำงานทันที (Instantaneous Overcurrent) ใช้รหัส ANSI หมายเลข 50' },
+      { n:95, ch:'85', q:'การปรับตั้งค่ากระแสของ Overcurrent Relay จะต้องปรับที่ค่า Plug Setting ซึ่งมีอยู่ 7 Tap คือ 50%, 75%, 100%, 125%, 150%, 175%, 200% เมื่อ Relay ตัวนี้ต่ออยู่กับ CT ซึ่งมีอัตราการทดกระแส 1000/5 A ถ้าปรับตั้งค่าของ Plug Setting ไว้ที่ 150% จะเท่ากับกระแสกี่แอมแปร์',
+        o:['5.0 A','6.25 A','7.5 A','8.75 A'], a:2,
+        e:'ด้านทุติยภูมิ CT พิกัด 5 A เมื่อตั้ง Plug Setting 150% จะได้กระแสฝั่งรีเลย์ = 5 × 1.50 = 7.5 A' },
+      { n:96, ch:'85', q:'รีเลย์ป้องกันความผิดพร่องลงดินแบบ Dual Polarizing Earth-Fault Relay ไม่ได้มีไว้ เพื่อแก้ปัญหาใด',
+        o:['ค่าแรงดันเศษเหลือ (Residual Voltage) ต่ำเกินไป','ค่ามุม Phase Shift มากเกินไป','ค่ากระแส Residual Current ต่ำเกินไป','ค่า Residual Voltage และ Residual Current ต่ำเกินไป'], a:1,
+        e:'Dual Polarizing ใช้ทั้ง Residual Voltage และ Residual Current ช่วยกันเป็น Polarizing เพื่อแก้ปัญหาเมื่อสัญญาณอย่างใดอย่างหนึ่ง (หรือทั้งคู่) มีค่าต่ำเกินไป ไม่ได้มีไว้แก้ปัญหามุม Phase Shift มากเกินไป' },
+      { n:97, ch:'85', q:'อุปกรณ์ใดต่อไปนี้ ไม่จำเป็นต้องมีการป้องกันด้วย Directional Overcurrent Relay',
+        o:['Induction Motor','Ring Main','Parallel Source without Transformer','Parallel Source with Transformer'], a:0,
+        e:'ระบบ Ring Main และระบบที่มีแหล่งจ่ายขนานกัน (Parallel Sources) มีกระแส Fault ไหลได้ 2 ทิศทางจึงต้องใช้รีเลย์รู้ทิศทาง (67) ส่วน Induction Motor ทั่วไปเป็นโหลดปลายทางไม่จำเป็นต้องใช้ Directional OC' },
+      { n:98, ch:'85', q:'การทำ Discrimination ของระบบป้องกันกระแสเกิน หมายถึงข้อใด',
+        o:['เป็นการปรับตั้งให้รีเลย์ในระบบที่มีหลายๆ ตัวทำงานแยกเป็นกลุ่ม โดยให้รีเลย์ชนิดเดียวกันทำงานพร้อมกัน','เป็นการจัดลำดับการป้องกัน โดยให้รีเลย์ที่อยู่ใกล้แหล่งจ่ายทำงานก่อน และรีเลย์ที่อยู่ไกลออกไปให้ทำหน้าที่เป็นตัวสำรอง','เป็นการปรับตั้งให้รีเลย์ในระบบที่มีหลายๆ ตัวทำงานประสานกัน โดยให้รีเลย์ที่อยู่ไกลจากแหล่งจ่ายมากที่สุดทำงานก่อน และรีเลย์ที่อยู่ในตำแหน่งใกล้แหล่งจ่ายทำงานเป็นลำดับถัดมาโดยไม่ต้องคำนึงถึงค่าส่วนต่างเวลา (Grading Margin)','เป็นการจัดลำดับการป้องกัน โดยให้รีเลย์หลัก (Primary Relay) ที่อยู่ใกล้จุดที่เกิดลัดวงจรทำงานก่อน และรีเลย์สำรอง (Back Up Relay) ที่อยู่ห่างออกไปมีค่าส่วนต่างเวลาการทำงาน (Grading Margin) นานเพียงพอที่จะมั่นใจได้ว่ารีเลย์สำรองจะมีความมั่นคง (Secure)'], a:3,
+        e:'Discrimination (Selectivity) คือการจัดลำดับให้รีเลย์หลักใกล้จุด Fault ตัดวงจรก่อน และให้รีเลย์สำรองด้านต้นทางหน่วงเวลาเผื่อ Grading Margin ไว้อย่างเหมาะสมเพื่อไม่ให้ทริปผิดพลาด' },
+      { n:99, ch:'85', q:'Overcurrent Relay แบบ Very Inverse มีการปรับตั้งดังนี้ Time Multiplier Setting (TMS) = 0.3, CT Ratio = 1000/1 A โดยปรับตั้งกระแสที่ 100% หากเกิดกระแส Fault 10,000 A จงคำนวณหาเวลาที่รีเลย์ทำงานมีค่าเท่าใด',
+        o:['0.24 วินาที','0.45 วินาที','0.90 วินาที','4.00 วินาที'], a:1,
+        e:'PSM = 10,000 / (1,000 × 1.0) = 10\nสูตร Very Inverse (IEC): t = [13.5 / (PSM − 1)] × TMS\nt = [13.5 / (10 − 1)] × 0.3 = (13.5 / 9) × 0.3 = 1.5 × 0.3 = 0.45 วินาที' },
+      { n:100, ch:'85', q:'รีเลย์กระแสเกินมี Curve การทำงานแบบ Standard Inverse (SI) [IEC 60255] โดยตั้งค่า TMS ไว้ที่ 0.5 ถ้าใช้ CT Ratio พิกัด 800/5 A และปรับตั้งค่ากระแสไว้ที่ 100% เมื่อเกิดกระแสผิดพร่องมีค่าเท่ากับ 5,000 A รีเลย์จะทำงานด้วยเวลาเท่าใด',
+        o:['0.500 วินาที','1.875 วินาที','0.945 วินาที','3.750 วินาที'], a:1,
+        e:'PSM = 5,000 / 800 = 6.25\nสูตร SI: t = [0.14 / (PSM^0.02 − 1)] × TMS\nt = [0.14 / (6.25^0.02 − 1)] × 0.5 = (0.14 / 0.03733) × 0.5 ≈ 3.75 × 0.5 = 1.875 วินาที' },
+      { n:101, ch:'85', q:'รีเลย์กระแสเกินมี Curve การทำงานแบบ Very Inverse (VI) [IEC 60255] โดยตั้งค่า TMS ไว้ที่ 0.6 ถ้าใช้ CT Ratio พิกัด 600/5 A และปรับตั้งค่ากระแสไว้ที่ 100% เมื่อเกิดกระแสผิดพร่องมีค่าเท่ากับ 4,000 A รีเลย์จะทำงานด้วยเวลาเท่าใด',
+        o:['1.429 วินาที','2.025 วินาที','2.382 วินาที','3.375 วินาที'], a:0,
+        e:'PSM = 4,000 / 600 = 6.667\nสูตร VI: t = [13.5 / (PSM − 1)] × TMS\nt = [13.5 / (6.667 − 1)] × 0.6 = (13.5 / 5.667) × 0.6 ≈ 1.429 วินาที' },
+      { n:102, ch:'85', q:'รีเลย์กระแสเกินมี Curve การทำงานแบบ Standard Inverse (SI) [IEC 60255] ใช้ CT Ratio พิกัด 800/5 A โดยปรับตั้งค่ากระแสไว้ที่ 100% เมื่อเกิดกระแสผิดพร่องมีค่าเท่ากับ 4,000 A ถ้าต้องการให้รีเลย์ทำงานที่เวลา 1.5 วินาที จะต้องปรับตั้งค่า TMS เท่าใด',
+        o:['TMS = 0.3','TMS = 0.2','TMS = 0.25','TMS = 0.35'], a:3,
+        e:'PSM = 4,000 / 800 = 5\nเวลาที่ TMS = 1: t1 = 0.14 / (5^0.02 − 1) = 0.14 / 0.03271 ≈ 4.28 วินาที\nดังนั้น TMS = 1.5 / 4.28 ≈ 0.35' },
+      { n:103, ch:'85', q:'รีเลย์กระแสเกินมี Curve การทำงานแบบ Extremely Inverse (EI) [IEC 60255] ใช้ CT Ratio พิกัด 800/5 A โดยปรับตั้งค่ากระแสไว้ที่ 125% เมื่อเกิดกระแสผิดพร่องมีค่าเท่ากับ 5,000 A ถ้าต้องการให้รีเลย์ทำงานที่เวลา 2.0 วินาที จะต้องปรับตั้งค่า TMS เท่าใด',
+        o:['TMS = 3.33','TMS = 0.60','TMS = 1.19','TMS = 0.95'], a:1,
+        e:'Is = 800 × 1.25 = 1,000 A → PSM = 5,000 / 1,000 = 5\nสูตร EI: t1 = 80 / (PSM² − 1) = 80 / (25 − 1) = 80 / 24 = 3.333 วินาที\nดังนั้น TMS = 2.0 / 3.333 = 0.60' },
+      { n:104, ch:'85', q:'Overcurrent Relay แบบ Extremely Inverse มีการปรับตั้งดังนี้ Time Multiplier Setting (TMS) = 0.2, CT Ratio = 1000/5 A, Pick Up Value = 4 A หากเกิดกระแส Fault = 8,000 A จงคำนวณหาเวลาที่รีเลย์ทำงาน มีค่าเท่าใด',
+        o:['0.12 วินาที','0.16 วินาที','0.25 วินาที','0.33 วินาที'], a:1,
+        e:'กระแส Fault ด้านทุติยภูมิ = 8,000 × (5/1,000) = 40 A → PSM = 40 / 4 = 10\nสูตร EI: t = [80 / (10² − 1)] × 0.2 = (80 / 99) × 0.2 ≈ 0.162 ≈ 0.16 วินาที' },
+      { n:105, ch:'85', q:'ลักษณะสมบัติของรีเลย์กระแสเกินแบบใด ที่นิยมใช้งานในปัจจุบัน',
+        o:['Definite Time Overcurrent Characteristics','Definite Current Overcurrent Characteristics','Inverse Time Overcurrent Characteristics','Inverse Definite Minimum Time Overcurrent Characteristics'], a:3,
+        e:'รีเลย์แบบ IDMT (Inverse Definite Minimum Time) เป็นที่นิยมมากที่สุด เพราะรวมข้อดีของ Inverse Time (กระแสมากตัดเร็ว) และมีเวลาต่ำสุดที่แน่นอนเมื่อกระแสสูงมาก' },
+      { n:106, ch:'85', q:'Phase Directional Overcurrent Relay ต่อแบบ 60 degree Connection เมื่อพิจารณาเฉพาะรีเลย์ที่เฟส A ปริมาณใดเป็น Operating และปริมาณใดเป็น Polarizing ตามลำดับ',
+        o:['ใช้กระแสเฟส A เป็น Operating และแรงดันระหว่างเฟส B-C เป็น Polarizing','ใช้กระแสเฟส A เป็น Operating และผลรวมของเวกเตอร์แรงดันระหว่างเฟส B-C กับเฟส A-C เป็น Polarizing','ใช้กระแสเฟส A เป็น Operating และแรงดันระหว่างเฟส A-B เป็น Polarizing','ใช้กระแสเฟส A เป็น Operating และผลรวมของเวกเตอร์แรงดันระหว่างเฟส A-B กับเฟส A-C เป็น Polarizing'], a:1,
+        e:'การต่อแบบ 60° Connection ที่เฟส A ใช้กระแส Ia เป็น Operating และใช้แรงดัน -Vc (หรือเวกเตอร์ Vbc + Vac ซึ่งนำหน้าหรือตามหลัง Va อยู่ 60°) เป็น Polarizing' },
+      { n:107, ch:'85', q:'Phase Directional Overcurrent Relay ต่อแบบ 90 degree Connection เมื่อพิจารณาเฉพาะรีเลย์ที่เฟส A ปริมาณใดเป็น Operating และปริมาณใดเป็น Polarizing ตามลำดับ',
+        o:['ใช้กระแสเฟส A เป็น Operating และแรงดันระหว่างเฟส B-C เป็น Polarizing','ใช้กระแสเฟส A เป็น Operating และผลรวมของเวกเตอร์แรงดันระหว่างเฟส B-C กับเฟส A-C เป็น Polarizing','ใช้กระแสเฟส A เป็น Operating และแรงดันระหว่างเฟส A-B เป็น Polarizing','ใช้กระแสเฟส A เป็น Operating และผลรวมของเวกเตอร์แรงดันระหว่างเฟส A-B กับเฟส A-C เป็น Polarizing'], a:0,
+        e:'การต่อแบบ 90° (Quadrature) Connection ที่เฟส A ใช้กระแส Ia เป็น Operating และแรงดัน Vbc (ซึ่งทำมุม 90° กับ Va ที่ PF = 1) เป็น Polarizing' },
+      { n:108, ch:'85', q:'Phase Directional Overcurrent Relay ชนิด Electromechanical ต่อแบบ 90 degree Connection - 45 degree MTA ค่ามุมระหว่าง Operating Quantity กับ Polarizing Quantity ที่ทำให้เกิดแรงบิดสูงสุดมีค่าเป็นเท่าใด',
+        o:['แรงบิดสูงสุดจะเกิดขึ้นที่มุม 30 องศา','แรงบิดสูงสุดจะเกิดขึ้นที่มุม 90 องศา','แรงบิดสูงสุดจะเกิดขึ้นที่มุม 45 องศา','แรงบิดสูงสุดจะเกิดขึ้นที่มุม 60 องศา'], a:2,
+        e:'คำว่า 45 degree MTA (Maximum Torque Angle) หมายถึงแรงบิดสูงสุดจะเกิดขึ้นเมื่อกระแส Operating (Ia) นำหน้าแรงดัน Polarizing (Vbc) เป็นมุม 45 องศา' },
+      { n:109, ch:'85', q:'Overcurrent Relay แบบ Standard Inverse ต่อผ่านหม้อแปลงกระแส (CT) ที่มี Current Ratio เป็น 1000/5 A, TMS = 0.2 ปรับตั้งไว้ที่ 100% ถ้าเกิดกระแส Fault ขนาด 5,000 A รีเลย์จะทำงานด้วยเวลาเท่าใด',
+        o:['0.43 วินาที','4.30 วินาที','0.80 วินาที','0.86 วินาที'], a:3,
+        e:'PSM = 5,000 / 1,000 = 5\nสูตร SI: t = [0.14 / (5^0.02 − 1)] × 0.2 = 4.28 × 0.2 = 0.856 ≈ 0.86 วินาที' },
+      { n:110, ch:'85', q:'Overcurrent Relay แบบ Standard Inverse ต่อผ่านหม้อแปลงกระแส (CT) ที่มี Current Ratio เป็น 1000/1 A, TMS = 0.1 ปรับตั้งไว้ที่ 125% ถ้าเกิดกระแส Fault ขนาด 5,000 A รีเลย์จะทำงานด้วยเวลาเท่าใด',
+        o:['0.1 วินาที','5.0 วินาที','0.5 วินาที','0.43 วินาที'], a:2,
+        e:'Is = 1,000 × 1.25 = 1,250 A → PSM = 5,000 / 1,250 = 4\nสูตร SI: t = [0.14 / (4^0.02 − 1)] × 0.1 = 4.98 × 0.1 ≈ 0.5 วินาที' },
+      { n:111, ch:'85', q:'การป้องกัน Earth Fault Protection ในระบบไฟฟ้า 3 เฟส ด้วยวิธี Residual Connected จะต้องต่อหม้อแปลงทดกระแส (CT) แบบใด',
+        o:['CT ต่อแบบ Wye','CT ต่อแบบ Delta','CT ต่อแบบ Open Delta','ไม่มีข้อใดถูก'], a:0,
+        e:'วิธี Residual Connected ต้องต่อขดลวดทุติยภูมิของ CT ทั้ง 3 ตัวแบบ Wye (Star) เพื่อให้กระแสในสาย Neutral (Residual Current = Ia + Ib + Ic) ไหลผ่านรีเลย์ป้องกันลงดิน' },
+      { n:112, ch:'85', q:'Phase Directional Overcurrent Relay ชนิด Electromechanical ต่อแบบ 90 degree Connection - 30 degree MTA จะเกิดแรงบิดสูงสุดที่มุม Power Factor เป็นเท่าใด',
+        o:['0 องศา','30 องศา','45 องศา','60 องศา'], a:3,
+        e:'ที่ PF = 1 (มุม 0°) กระแส Ia นำหน้า Vbc อยู่ 90° แต่แรงบิดสูงสุดของแบบ 30° MTA เกิดเมื่อ Ia นำหน้า Vbc แค่ 30° แสดงว่า Ia ต้องล้าหลัง Va เป็นมุม Power Factor = 90° − 30° = 60° (Lagging)' },
+      { n:113, ch:'85', q:'Overcurrent Relay แบบ Standard Inverse ใช้งานร่วมกับ CT Ratio = 1000/5 A, Pick Up Value = 5 A, TMS = 0.1 เมื่อมีกระแส Fault 15 เท่าของค่าการปรับตั้ง รีเลย์จะทำงานด้วยเวลาเท่าใด',
+        o:['0.1 วินาที','2.5 วินาที','0.25 วินาที','1.5 วินาที'], a:2,
+        e:'โจทย์กำหนด PSM = 15\nสูตร SI: t = [0.14 / (15^0.02 − 1)] × 0.1 = (0.14 / 0.05565) × 0.1 = 2.515 × 0.1 ≈ 0.25 วินาที' },
+      { n:114, ch:'85', q:'Overcurrent Relay มี Curve การทำงานแบบ Long Time Inverse (LTI) ตามมาตรฐาน IEC 60255 ที่ค่า PSM = 5 และ TMS = 1 รีเลย์จะทำงานด้วยเวลา 30 วินาที ถ้าต้องการให้รีเลย์ทำงานด้วยเวลา 3.0 วินาที ที่ค่า PSM เท่าเดิม ต้องใช้ค่า TMS เป็นเท่าใด',
+        o:['10.0','0.1','0.2','0.01'], a:1,
+        e:'เวลาทำงานแปรผันตรงกับค่า TMS (ที่ PSM เท่าเดิม) ดังนั้น TMS = t_ต้องการ / t_(TMS=1) = 3.0 / 30 = 0.1' },
+      { n:115, ch:'85', q:'การนำ Residual Current มาใช้เป็น Polarizing Signal เพื่อตรวจจับ Ground Faults แบบมีทิศทาง จะต้องทำอย่างไร',
+        o:['นำสัญญาณกระแส ซึ่งได้จาก CT ที่ต่ออยู่ ณ จุด Neutral ของอุปกรณ์ มาเป็น Polarizing Signal','นำสัญญาณกระแส ซึ่งได้จาก CT ทั้ง 3 เฟส ที่ขดลวดด้าน Secondary ต่อขนานกัน มาเป็น Polarizing Signal','นำสัญญาณแรงดัน ซึ่งได้จาก VT ต่อแบบ Y ผ่านความต้านทาน มาเป็น Polarizing Signal','นำสัญญาณกระแส ซึ่งได้จาก CT แบบ window คล้องผ่านสายไฟทั้ง 3 เฟส มาเป็น Polarizing Signal'], a:0,
+        e:'Current Polarizing สำหรับ Ground Directional Relay (67N) จะรับสัญญาณอ้างอิงจาก CT ที่คล้องอยู่บริเวณจุดต่อลงดิน (Neutral) ของหม้อแปลงกำลังหรือเครื่องกำเนิดไฟฟ้า เพราะทิศทางกระแสที่จุด Neutral คงที่เสมอเมื่อเกิด Ground Fault' },
+      { n:116, ch:'85', q:'ระบบจำหน่ายแบบ Radial ดังรูปด้านล่าง กำหนดให้รีเลย์ทั้งคู่มี Curve การทำงานแบบ Standard Inverse (SI) [IEC 60255] เมื่อทำการ Discrimination ระหว่างรีเลย์ที่ Bus A และที่ Bus B โดยใช้ Grading Margin = 0.35 วินาที และปรับตั้งค่าตามที่ระบุ ให้คำนวณหาเวลาที่รีเลย์ที่ Bus B ทำงานเมื่อเกิด Fault ดังรูป', diagram:'q116',
+        o:['เวลาที่รีเลย์ที่ Bus B ทำงาน = 0.35 วินาที','เวลาที่รีเลย์ที่ Bus B ทำงาน = 0.5 วินาที','เวลาที่รีเลย์ที่ Bus B ทำงาน = 2.97 วินาที','เวลาที่รีเลย์ที่ Bus B ทำงาน = 3.32 วินาที'], a:1,
+        e:'1) หาเวลาทำงานของ RA ที่ Fault = 1,000 A:\n   PSM_A = 1,000 / 100 = 10\n   t_A = [0.14 / (10^0.02 − 1)] × 0.05 = 2.97 × 0.05 ≈ 0.15 วินาที\n2) เวลาทำงานของ RB = t_A + Grading Margin = 0.15 + 0.35 = 0.50 วินาที' },
+      { n:117, ch:'85', q:'ระบบจำหน่ายแบบ Radial System ดังรูป กำหนดให้รีเลย์ทั้งคู่มี Curve การทำงานแบบ Extremely Inverse (EI) [IEC 60255] ถ้าปรับตั้งค่ารีเลย์ตามที่ระบุในรูป เมื่อทำการ Discrimination ระหว่างรีเลย์ที่ Bus A และรีเลย์ที่ Bus B โดยใช้ Grading Margin = 0.35 วินาที จะต้องตั้งค่า TMS ของรีเลย์ Bus B ไว้เท่าใด', diagram:'q117',
+        o:['รีเลย์ที่ Bus B ตั้งค่า TMS = 0.06','รีเลย์ที่ Bus B ตั้งค่า TMS = 0.433','รีเลย์ที่ Bus B ตั้งค่า TMS = 0.35','รีเลย์ที่ Bus B ตั้งค่า TMS = 0.19'], a:0,
+        e:'พิจารณาที่จุด F1 (IFmax = 2,100 A):\n1) PSM_A = 2,100 / 300 = 7 → t_A = [80 / (7² − 1)] × 0.05 = (80/48)×0.05 = 0.0833 วินาที\n2) เวลาต้องการของ RB ที่ F1: t_B = 0.0833 + 0.35 = 0.4333 วินาที\n3) PSM_B(F1) = 2,100 / 600 = 3.5 → t_B(TMS=1) = 80 / (3.5² − 1) = 80 / 11.25 = 7.111 วินาที\n4) TMS_B = 0.4333 / 7.111 ≈ 0.06' },
+      { n:118, ch:'85', q:'ระบบจำหน่ายแบบ Radial System ดังรูป กำหนดให้รีเลย์ทั้งคู่มี Curve การทำงานแบบ Extremely Inverse (EI) [IEC 60255] ถ้ารีเลย์ที่ Bus B ถูกตั้งค่าให้เป็น Back up protection ของรีเลย์ที่ Bus A โดยใช้ค่าส่วนต่างเวลาการทำงาน (Grading Margin) เท่ากับ 0.35 วินาที เมื่อเกิด Fault ภายใน Primary Zone (F2) ของรีเลย์ที่ Bus B เอง ถามว่ารีเลย์ที่ Bus B จะทำงานด้วยเวลาเท่าใด', diagram:'q117',
+        o:['0.433 วินาที','0.350 วินาที','0.137 วินาที','0.260 วินาที'], a:2,
+        e:'จากข้อ 117 ได้ค่า TMS_B = 0.06\nเมื่อเกิด Fault ที่จุด F2 (IFmax = 3,600 A):\nPSM_B(F2) = 3,600 / 600 = 6\nt_B(F2) = [80 / (6² − 1)] × 0.06 = (80 / 35) × 0.06 = 2.286 × 0.06 ≈ 0.137 วินาที' },
+      { n:119, ch:'85', q:'Phase Directional Overcurrent Relay ชนิด Electromechanical ต่อแบบ 90 degree Connection - 30 degree MTA ถ้า Power Factor (PF) ของระบบมีค่าเป็น 1.0 ลักษณะการต่อรีเลย์กระแสเกินแบบนี้ จะให้ค่า Operating Torque เป็นกี่เท่าของ Maximum Torque (Tmax)',
+        o:['0.5 Tmax','0.707 Tmax','0.866 Tmax','0.95 Tmax'], a:0,
+        e:'แบบ 90° - 30° MTA เกิดแรงบิดสูงสุด (Tmax) ที่มุม Power Factor = 60°\nเมื่อ PF = 1.0 (มุม φ = 0°) จะต่างจากมุมแรงบิดสูงสุด 60°\nดังนั้น Operating Torque = Tmax × cos(60° − 0°) = Tmax × 0.5 = 0.5 Tmax' },
+
+      // ==================== บทที่ 86 (รวมไว้ในชุดบทที่ 85 : ข้อ 120–122) ====================
+      { n:120, ch:'85', sub:'86', q:'รหัสอุปกรณ์ของรีเลย์ผลต่าง (Differential Relay) ตามมาตรฐาน ANSI Code คือข้อใด',
+        o:['50','67','87','78'], a:2,
+        e:'ตามมาตรฐาน ANSI/IEEE C37.2 รหัส 87 คือ Differential Protective Relay' },
+      { n:121, ch:'85', sub:'86', q:'การใช้งานรีเลย์ผลต่างในวงจรแบบ 3 เฟส จะต้องใช้ CT ทั้งหมดกี่ตัว',
+        o:['ใช้ CT ทั้งหมด 2 ตัว','ใช้ CT ทั้งหมด 4 ตัว','ใช้ CT ทั้งหมด 6 ตัว','ใช้ CT ทั้งหมด 8 ตัว'], a:2,
+        e:'วงจร 3 เฟสต้องเปรียบเทียบกระแสเข้าและออกของแต่ละเฟส (เฟสละ 2 ตัว × 3 เฟส) จึงต้องใช้ CT ทั้งหมด 6 ตัว' },
+      { n:122, ch:'85', sub:'86', q:'การใช้งานรีเลย์ผลต่างในวงจรแบบ 1 เฟส จะต้องใช้ CT ทั้งหมดกี่ตัว',
+        o:['ใช้ CT ทั้งหมด 1 ตัว','ใช้ CT ทั้งหมด 2 ตัว','ใช้ CT ทั้งหมด 3 ตัว','ใช้ CT ทั้งหมด 4 ตัว'], a:1,
+        e:'รีเลย์ผลต่างต้องเปรียบเทียบกระแสต้นทางกับปลายทางของเขตป้องกัน ในวงจร 1 เฟสจึงใช้ CT ทั้งหมด 2 ตัว (ด้านเข้า 1 ตัว และด้านออก 1 ตัว)' }
+    ];
+
+    // ---------- สถานะของแอป ----------
+    let currentChapter = null;
+    let activeQuestions = [];
+    let answers = {}; // { qNum: chosenIndex }
+
+    // ---------- โหมดมืด / โหมดสว่าง ----------
+    function initTheme() {
+      const saved = localStorage.getItem('psp_theme');
+      if (saved === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('btnTheme').textContent = '☀️ โหมดสว่าง';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('psp_theme', isDark ? 'dark' : 'light');
+      document.getElementById('btnTheme').textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    }
+
+    // ---------- การนำทางและเรนเดอร์ ----------
+    function goHome() {
+      currentChapter = null;
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('quizStatus').classList.add('hidden');
+      document.getElementById('btnBackTop').classList.add('hidden');
+      document.getElementById('btnRestartTop').classList.add('hidden');
+      document.getElementById('progressWrap').classList.add('hidden');
+      document.getElementById('topTitle').textContent = '⚡ ข้อสอบ Power System Protection';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startChapter(ch) {
+      currentChapter = ch;
+      activeQuestions = QUESTIONS.filter(item => item.ch === ch);
+      answers = {};
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('quizStatus').classList.remove('hidden');
+      document.getElementById('btnBackTop').classList.remove('hidden');
+      document.getElementById('btnRestartTop').classList.remove('hidden');
+      document.getElementById('progressWrap').classList.remove('hidden');
+      document.getElementById('summaryBox').classList.remove('show');
+
+      document.getElementById('topTitle').textContent =
+        ch === '84'
+          ? '⚡ บทที่ 84 : Protection Devices & Systems'
+          : '⚡ บทที่ 85 (+86) : Overcurrent, Earth Fault & Differential';
+
+      renderQuestions();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartQuiz() {
+      if (!currentChapter) return;
+      startChapter(currentChapter);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      let inserted86Divider = false;
+
+      activeQuestions.forEach((item) => {
+        if (item.sub === '86' && !inserted86Divider) {
+          inserted86Divider = true;
+          const div86 = document.createElement('div');
+          div86.className = 'section-divider';
+          div86.textContent = 'เนื้อหาเพิ่มเติม : บทที่ 86 — Differential Protection (รวมอยู่ในชุดบทที่ 85)';
+          container.appendChild(div86);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-card-${item.n}`;
+
+        let visualHtml = '';
+        if (item.svg) {
+          visualHtml = `<div class="q-visual">${iecSvg(item.svg)}</div>`;
+        } else if (item.diagram) {
+          visualHtml = `<div class="q-visual">${radialSvg(item.diagram)}</div>`;
+        }
+
+        const choicesHtml = item.o.map((opt, idx) => {
+          const content = typeof opt === 'object' && opt.svg ? iecSvg(opt.svg) : opt;
+          return `
+            <button class="choice-btn" id="q-${item.n}-opt-${idx}" onclick="selectAnswer(${item.n}, ${idx})">
+              <span class="choice-key">${idx + 1}</span>
+              <span>${content}</span>
+            </button>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">ข้อที่ ${item.n}</span>
+            ${item.sub === '86' ? '<span class="q-badge-86">บทที่ 86 : Differential</span>' : ''}
+          </div>
+          <div class="q-text">${item.q}</div>
+          ${visualHtml}
+          <div class="choices">${choicesHtml}</div>
+          <div class="explanation" id="exp-${item.n}"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectAnswer(qNum, chosenIdx) {
+      if (answers[qNum] !== undefined) return; // ล็อกไม่ให้แก้หลังเฉลยแล้ว
+
+      const item = activeQuestions.find(x => x.n === qNum);
+      answers[qNum] = chosenIdx;
+      const isCorrect = chosenIdx === item.a;
+
+      // ปิดการกดซ้ำและแสดงสีเขียว/แดง
+      item.o.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qNum}-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === item.a) btn.classList.add('correct');
+        else if (idx === chosenIdx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      // แสดงคำอธิบายใต้ข้อนั้นทันที
+      const expBox = document.getElementById(`exp-${qNum}`);
+      expBox.innerHTML = `
+        <div class="exp-title ${isCorrect ? 'is-ok' : 'is-err'}">
+          ${isCorrect ? '✔ ถูกต้อง!' : `✘ ไม่ถูกต้อง (คำตอบที่ถูกคือข้อ ${item.a + 1})`}
+        </div>
+        <div style="white-space: pre-line;">${item.e}</div>
+      `;
+      expBox.classList.add('show');
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(answers).length;
+      let correctCount = 0;
+
+      activeQuestions.forEach(item => {
+        if (answers[item.n] !== undefined && answers[item.n] === item.a) {
+          correctCount++;
+        }
+      });
+      const wrongCount = answeredCount - correctCount;
+
+      document.getElementById('statProgress').textContent = `ทำแล้ว ${answeredCount}/${total}`;
+      document.getElementById('statCorrect').textContent = `ถูก ${correctCount}`;
+      document.getElementById('statWrong').textContent = `ผิด ${wrongCount}`;
+      document.getElementById('progressBar').style.width = `${total ? (answeredCount / total) * 100 : 0}%`;
+
+      const bottomHint = document.getElementById('bottomHint');
+      const summaryBox = document.getElementById('summaryBox');
+
+      if (answeredCount === total && total > 0) {
+        const pct = ((correctCount / total) * 100).toFixed(1);
+        document.getElementById('finalScoreText').textContent = `${correctCount} / ${total} คะแนน`;
+        document.getElementById('finalPercentText').textContent =
+          `คิดเป็น ${pct}% (ถูก ${correctCount} ข้อ • ผิด ${wrongCount} ข้อ) ${pct >= 60 ? '— ผ่านเกณฑ์ 60% แล้ว!' : '— แนะนำทบทวนข้อที่ผิดอีกครั้ง'}`;
+        summaryBox.classList.add('show');
+        bottomHint.textContent = `ตอบครบทั้ง ${total} ข้อแล้ว!`;
+        summaryBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        summaryBox.classList.remove('show');
+        bottomHint.textContent = `เหลืออีก ${total - answeredCount} ข้อ เพื่อแสดงสรุปคะแนนรวม`;
+      }
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
