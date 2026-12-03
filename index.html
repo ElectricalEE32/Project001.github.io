@@ -187,7 +187,7 @@
 						<li onclick="filterExams('highvolt')" id="menu-highvolt">⚡ Highvolt</li>
 						<li onclick="filterExams('Measure')" id="menu-Measure">📐 Measurement</li>
 						<li onclick="filterExams('Energy')" id="menu-Energy">♻️ Energy</li>
-						<li onclick="filterExams('Protection')" id="menu-Energy"> Protection</li>
+						<li onclick="filterExams('Protection')" id="menu-Energy">🛡️ Protection</li>
                     </ul>
                 </li>
 
@@ -202,6 +202,7 @@
 						<li onclick="filterExams('Manso')" id="menu-Manso">🌍 Manso</li>
 						<li onclick="filterExams('Asean')" id="menu-Asean">🤵🏻 Asean</li>
 						<li onclick="filterExams('Adol')" id="menu-Adol">👦🏻 ADOLESCENT AND YOUTH SAFETY</li>
+						<li onclick="filterExams('Maneco')" id="menu-Adol">📈 Maneco</li>
 						
                     </ul>
                 </li>
@@ -402,6 +403,7 @@
 						else if (fileNameLower.includes("adol")) fileCategory = "Adol";
 						else if (fileNameLower.includes("energy")) fileCategory = "Energy";
 						else if (fileNameLower.includes("protection")) fileCategory = "Protection";
+						else if (fileNameLower.includes("maneco")) fileCategory = "Maneco";
 
                         let displayName = file.name.replace('.html', '').replace('.pdf', '');
 
