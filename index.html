@@ -589,7 +589,7 @@
             authMsg('', true);
             try {
                 // รหัสผ่านคือ EE + รุ่น (สมัครเสร็จจะล็อกอินให้อัตโนมัติ)
-                await createUserWithEmailAndPassword(auth, toEmail(id), toPass('EE' + cohort));
+                await createUserWithEmailAndPassword(auth, toEmail(id), toPass(cohort));
                 $('registerForm').reset();
             } catch (err) { authMsg(authErrorText(err), false); console.error(err); }
             finally { btn.disabled = false; btn.textContent = 'สมัครสมาชิก'; }
